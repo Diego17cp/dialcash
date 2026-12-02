@@ -29,6 +29,11 @@ android {
                 "proguard-rules.pro"
             )
         }
+        debug {
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            resValue("string", "app_name", "Dialcash Debug")
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
