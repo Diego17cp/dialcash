@@ -12,7 +12,7 @@ class ResolveTransactionEntitiesUseCase @Inject constructor(
     private val getAllAccountsUseCase: GetAllAccountsUseCase,
     private val getAllIncomeGroupsUseCase: GetAllIncomeGroupsUseCase,
     private val entityResolver: TransactionEntityResolver
-) {
+): TransactionEntitiesResolver {
     suspend operator fun invoke(
         result: NluResult
     ): ResolvedNluResult {
