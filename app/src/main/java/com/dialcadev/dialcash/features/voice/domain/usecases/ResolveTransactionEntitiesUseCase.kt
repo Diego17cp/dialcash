@@ -5,6 +5,7 @@ import com.dialcadev.dialcash.features.incomegroups.domain.usecases.GetAllIncome
 import com.dialcadev.dialcash.features.voice.domain.nlu.NluResult
 import com.dialcadev.dialcash.features.voice.domain.resolution.ResolvedNluResult
 import com.dialcadev.dialcash.features.voice.domain.resolution.TransactionEntityResolver
+import com.dialcadev.dialcash.features.voice.domain.resolution.TransactionEntitiesResolver
 import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 
@@ -13,7 +14,7 @@ class ResolveTransactionEntitiesUseCase @Inject constructor(
     private val getAllIncomeGroupsUseCase: GetAllIncomeGroupsUseCase,
     private val entityResolver: TransactionEntityResolver
 ): TransactionEntitiesResolver {
-    suspend operator fun invoke(
+    override suspend operator fun invoke(
         result: NluResult
     ): ResolvedNluResult {
         val entities = result.entities

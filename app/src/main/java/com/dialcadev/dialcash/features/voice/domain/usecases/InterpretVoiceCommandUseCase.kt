@@ -8,6 +8,8 @@ import com.dialcadev.dialcash.features.voice.domain.resolution.TransactionEntiti
 import com.dialcadev.dialcash.features.voice.domain.validation.CommandValidationResult
 import com.dialcadev.dialcash.features.voice.domain.validation.TransactionCommandValidator
 import com.dialcadev.dialcash.features.voice.domain.nlu.EntityField
+import com.dialcadev.dialcash.features.voice.domain.pipeline.VoiceCommandInterpretation
+import com.dialcadev.dialcash.features.voice.domain.pipeline.VoiceCommandRequest
 import javax.inject.Inject
 
 class InterpretVoiceCommandUseCase @Inject constructor(
