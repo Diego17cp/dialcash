@@ -1,5 +1,6 @@
 package com.dialcadev.dialcash.core.ui.components
 
+import android.app.DatePickerDialog
 import android.content.Context
 import android.view.LayoutInflater
 import android.view.View
@@ -15,6 +16,7 @@ import com.dialcadev.dialcash.features.incomegroups.domain.models.IncomeGroup
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
 import com.google.android.material.bottomsheet.BottomSheetDialog
+import java.util.Calendar
 
 fun Context.showTransactionDetailsBottomSheet(
     transaction: TransactionWithDetails,
@@ -31,6 +33,24 @@ fun Context.showTransactionDetailsBottomSheet(
     var selectedAccount: Account? = null
     var selectedAccountTo: Account? = null
     var selectedIncomeGroup: IncomeGroup? = null
+    var selectedDateInMillis: Long = transaction.date
+
+    fun showDatePicker() {
+        val calendar = Calendar.getInstance().apply {
+            timeInMillis = selectedDateInMillis
+        }
+        DatePickerDialog(
+            this,
+            { _, year, month, dayOfMonth ->
+                calendar.set(year, month, dayOfMonth)
+                selectedDateInMillis = calendar.timeInMillis
+                binding.tvTransactionDate.text = selectedDateInMillis.toReadableDate()
+            },
+            calendar.get(Calendar.YEAR),
+            calendar.get(Calendar.MONTH),
+            calendar.get(Calendar.DAY_OF_MONTH)
+        ).show()
+    }
 
     fun validateForm(): Boolean {
         binding.apply {
@@ -76,8 +96,8 @@ fun Context.showTransactionDetailsBottomSheet(
                         root.context.getString(R.string.select_valid_income_group)
                     isValid = false
                 } else tilIncomeGroupName.error = null
-
             }
+
             if (isValid && (transaction.type == "expense" || transaction.type == "transfer")) {
                 val amount = amountText.toDouble()
                 val accountId = accounts.find { it.name == accountText }?.id ?: return false
@@ -113,7 +133,6 @@ fun Context.showTransactionDetailsBottomSheet(
                                     tilIncomeGroupName.error = msg
                                 }
                             }
-
                             "transfer" -> tilAccountName.error = msg
                         }
                         btnSave.isEnabled = false
@@ -128,6 +147,10 @@ fun Context.showTransactionDetailsBottomSheet(
 
     fun resetView() {
         binding.apply {
+            selectedDateInMillis = transaction.date
+            tvTransactionDate.text = selectedDateInMillis.toReadableDate()
+            tvTransactionDate.setOnClickListener(null)
+
             tvTransactionAmount.visibility = View.VISIBLE
             tilTransactionAmount.visibility = View.GONE
             tvTransactionDescription.visibility = View.VISIBLE
@@ -139,8 +162,14 @@ fun Context.showTransactionDetailsBottomSheet(
                 toAccountCard.visibility = View.VISIBLE
                 tilAccountToName.visibility = View.GONE
             }
-            if (transaction.type == "expense" && transaction.incomeGroupName != null) {
-                incomeGroupCard.visibility = View.VISIBLE
+
+            if (transaction.type == "expense") {
+                if (transaction.incomeGroupName != null) {
+                    layoutIncomeGroup.visibility = View.VISIBLE
+                    incomeGroupCard.visibility = View.VISIBLE
+                } else {
+                    layoutIncomeGroup.visibility = View.GONE
+                }
                 tilIncomeGroupName.visibility = View.GONE
             }
 
@@ -189,7 +218,7 @@ fun Context.showTransactionDetailsBottomSheet(
         }
         tvIncomeGroupName.text = transaction.incomeGroupName ?: "N/A"
 
-        tvTransactionDate.text = transaction.date.toReadableDate()
+        tvTransactionDate.text = selectedDateInMillis.toReadableDate()
     }
     binding.apply {
         val accountNames = accounts.map { it.name }
@@ -241,11 +270,16 @@ fun Context.showTransactionDetailsBottomSheet(
             tilTransactionDescription.visibility = View.VISIBLE
             fromAccountCard.visibility = View.GONE
             tilAccountName.visibility = View.VISIBLE
+
+            tvTransactionDate.setOnClickListener { showDatePicker() }
+
             if (transaction.type == "transfer" && transaction.accountToName != null) {
                 toAccountCard.visibility = View.GONE
                 tilAccountToName.visibility = View.VISIBLE
             }
-            if (transaction.type == "expense" && transaction.incomeGroupName != null) {
+
+            if (transaction.type == "expense") {
+                layoutIncomeGroup.visibility = View.VISIBLE
                 incomeGroupCard.visibility = View.GONE
                 tilIncomeGroupName.visibility = View.VISIBLE
             }
@@ -277,16 +311,17 @@ fun Context.showTransactionDetailsBottomSheet(
                     accounts.find { it.name == transaction.accountToName }?.id
                 } else null
             val incomeGroupId =
-                if (transaction.type == "expense" && transaction.incomeGroupName != null) {
-                    incomeGroups.find { it.name == transaction.incomeGroupName }?.id
+                if (transaction.type == "expense") {
+                    val groupText = actvIncomeGroupName.text.toString().trim()
+                    if (groupText.isNotEmpty()) incomeGroups.find { it.name == groupText }?.id else null
                 } else null
 
             onDelete(
                 Transaction(
                     id = txId,
                     amount = transaction.amount,
-                    type = transaction.type ?: "expense", // o el enum, si lo usas
-                    date = transaction.date,
+                    type = transaction.type ?: "expense",
+                    date = selectedDateInMillis,
                     description = transaction.description ?: "",
                     accountId = accountId,
                     transferAccountId = accountToId,
@@ -312,14 +347,14 @@ fun Context.showTransactionDetailsBottomSheet(
 
             val newIncomeGroupId = if (transaction.type == "expense") {
                 val selectedGroupName = actvIncomeGroupName.text.toString().trim()
-                incomeGroups.find { it.name == selectedGroupName }?.id
+                if (selectedGroupName.isNotEmpty()) incomeGroups.find { it.name == selectedGroupName }?.id else null
             } else null
 
             val updatedTx = Transaction(
                 id = transaction.id,
                 amount = newAmount,
                 type = transaction.type ?: "expense",
-                date = transaction.date,
+                date = selectedDateInMillis,
                 description = newDescription,
                 accountId = newAccountId,
                 transferAccountId = newAccountToId,
