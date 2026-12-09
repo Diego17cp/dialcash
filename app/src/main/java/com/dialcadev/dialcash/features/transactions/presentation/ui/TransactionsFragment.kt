@@ -21,6 +21,8 @@ import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ViewCompositionStrategy
@@ -55,7 +57,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dialcadev.dialcash.core.ui.components.GlassIconButton
+import com.dialcadev.dialcash.core.ui.components.TransactionDetailsGlassBottomSheet
 import com.dialcadev.dialcash.core.utils.extensions.toCurrencyFormat
+import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.presentation.adapters.TransactionsAdapter
 import java.text.SimpleDateFormat
 import java.util.Locale
@@ -136,6 +140,9 @@ class TransactionsFragment : Fragment() {
                     val topDp = with(density) { topPx.toDp() }
                     val bottomDp = with(density) { bottomPx.toDp() }
 
+                    var selectedTxForDetails by remember { mutableStateOf<TransactionWithDetails?>(null) }
+
+
                     if (state.filteredTransactions.isNotEmpty()) {
                         LazyColumn(
                             modifier = Modifier.fillMaxSize(),
@@ -180,38 +187,34 @@ class TransactionsFragment : Fragment() {
                                     amountColor = amountColor,
                                     iconRes = iconRes,
                                     onClick = {
-                                        val currentState = viewModel.uiState.value
-                                        requireContext().showTransactionDetailsBottomSheet(
-                                            transaction = transaction,
-                                            accounts = currentState.accounts,
-                                            incomeGroups = currentState.incomeGroups,
-                                            currencySymbol = currencySymbol,
-                                            onUpdate = { updated ->
-                                                viewModel.updateTransaction(
-                                                    updated
-                                                )
-                                            },
-                                            onDelete = { toDelete ->
-                                                viewModel.deleteTransaction(
-                                                    toDelete
-                                                )
-                                            },
-                                            onValidateBalance = { transactionId, type, accountId, amount, accountToId, incomeGroupId, onResult ->
-                                                viewModel.validateTransactionBalance(
-                                                    transactionId,
-                                                    type,
-                                                    accountId,
-                                                    amount,
-                                                    accountToId,
-                                                    incomeGroupId,
-                                                    onResult
-                                                )
-                                            }
-                                        )
+                                        selectedTxForDetails = transaction
                                     }
                                 )
                             }
                         }
+                    }
+                    selectedTxForDetails?.let { transaction ->
+                        TransactionDetailsGlassBottomSheet(
+                            transaction = transaction,
+                            currencySymbol = currencySymbol,
+                            accounts = state.accounts,
+                            incomeGroups = state.incomeGroups,
+                            hazeState = chromeViewModel.hazeState,
+                            onDismissRequest = { selectedTxForDetails = null },
+                            onUpdate = { updated -> viewModel.updateTransaction(updated) },
+                            onDelete = { toDeleted -> viewModel.deleteTransaction(toDeleted) },
+                            onValidateBalance = { id, type, accId, amount, accToId, incomeId, onResult ->
+                                viewModel.validateTransactionBalance(
+                                    id,
+                                    type,
+                                    accId,
+                                    amount,
+                                    accToId,
+                                    incomeId,
+                                    onResult
+                                )
+                            }
+                        )
                     }
                 }
             }

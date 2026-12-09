@@ -8,14 +8,15 @@ import android.view.ViewGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.ui.unit.dp
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.updatePadding
@@ -27,24 +28,21 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavOptions
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.LinearLayoutManager
 import com.dialcadev.dialcash.R
 import com.dialcadev.dialcash.core.datastore.UserDataStore
 import com.dialcadev.dialcash.core.models.UserPreferences
 import com.dialcadev.dialcash.core.theme.AppTypography
 import com.dialcadev.dialcash.core.ui.UiChromeViewModel
+import com.dialcadev.dialcash.core.ui.components.TransactionDetailsGlassBottomSheet
 import com.dialcadev.dialcash.core.ui.components.showAccountDetailsBottomSheet
-import com.dialcadev.dialcash.core.ui.components.showTransactionDetailsBottomSheet
 import com.dialcadev.dialcash.core.utils.extensions.toCurrencyFormat
 import com.dialcadev.dialcash.databinding.FragmentHomeBinding
-import com.dialcadev.dialcash.features.accounts.presentation.adapter.MainAccountsAdapter
 import com.dialcadev.dialcash.features.home.presentation.ui.components.HomeBalanceCard
 import com.dialcadev.dialcash.features.home.presentation.ui.components.MainAccountCard
 import com.dialcadev.dialcash.features.home.presentation.viewmodels.HomeViewModel
-import com.dialcadev.dialcash.features.transactions.presentation.adapters.RecentTransactionsAdapter
+import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.presentation.ui.NewTransactionActivity
 import com.dialcadev.dialcash.features.transactions.presentation.ui.components.TransactionCard
-import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import dev.chrisbanes.haze.HazeState
@@ -175,6 +173,8 @@ class HomeFragment : Fragment() {
                     val userPreferences by userDataStore.getUserData().collectAsState(initial = null)
                     val currencySymbol = userPreferences?.currencySymbol ?: "$"
 
+                    var selectedTxForDetails by remember { mutableStateOf<TransactionWithDetails?>(null) }
+
                     Column(
                         verticalArrangement = Arrangement.spacedBy(0.dp),
                     ) {
@@ -209,29 +209,33 @@ class HomeFragment : Fragment() {
                                 amountColor = amountColor,
                                 iconRes = iconRes,
                                 onClick = {
-                                    val uiState = viewModel.uiState.value
-                                    requireContext().showTransactionDetailsBottomSheet(
-                                        transaction = transaction,
-                                        currencySymbol = currencySymbol,
-                                        accounts = uiState.accounts,
-                                        incomeGroups = uiState.incomeGroups,
-                                        onUpdate = { updated -> viewModel.updateTransaction(updated) },
-                                        onDelete = { toDeleted -> viewModel.deleteTransaction(toDeleted) },
-                                        onValidateBalance = { id, type, accId, amount, accToId, incomeId, onResult ->
-                                            viewModel.validateTransactionBalance(
-                                                id,
-                                                type,
-                                                accId,
-                                                amount,
-                                                accToId,
-                                                incomeId,
-                                                onResult
-                                            )
-                                        }
-                                    )
+                                    selectedTxForDetails = transaction
                                 }
                             )
                         }
+                    }
+                    selectedTxForDetails?.let { transaction ->
+                        TransactionDetailsGlassBottomSheet(
+                            transaction = transaction,
+                            currencySymbol = currencySymbol,
+                            accounts = state.accounts,
+                            incomeGroups = state.incomeGroups,
+                            hazeState = chromeViewModel.hazeState,
+                            onDismissRequest = { selectedTxForDetails = null },
+                            onUpdate = { updated -> viewModel.updateTransaction(updated) },
+                            onDelete = { toDeleted -> viewModel.deleteTransaction(toDeleted) },
+                            onValidateBalance = { id, type, accId, amount, accToId, incomeId, onResult ->
+                                viewModel.validateTransactionBalance(
+                                    id,
+                                    type,
+                                    accId,
+                                    amount,
+                                    accToId,
+                                    incomeId,
+                                    onResult
+                                )
+                            }
+                        )
                     }
                 }
             }
