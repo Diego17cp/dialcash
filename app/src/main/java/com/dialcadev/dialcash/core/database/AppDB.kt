@@ -4,23 +4,40 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import com.dialcadev.dialcash.core.database.migrations.MIGRATION_3_4
 import com.dialcadev.dialcash.features.accounts.domain.models.Account
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
 import com.dialcadev.dialcash.features.incomegroups.domain.models.IncomeGroup
 import com.dialcadev.dialcash.features.checkpoints.domain.models.Checkpoint
 import com.dialcadev.dialcash.features.accounts.data.dao.AccountDao
+import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
 import com.dialcadev.dialcash.features.checkpoints.data.dao.CheckpointDao
+import com.dialcadev.dialcash.features.goals.domain.models.GoalContribution
+import com.dialcadev.dialcash.features.goals.domain.models.SavingGoal
 import com.dialcadev.dialcash.features.transactions.data.dao.TransactionDao
 import com.dialcadev.dialcash.features.incomegroups.data.dao.IncomeGroupDao
+import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringOccurrence
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRule
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRuleWeekday
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.TransactionTemplate
 
 @Database(
     entities = [
         Account::class,
         Transaction::class,
         IncomeGroup::class,
-        Checkpoint::class
+        Checkpoint::class,
+        ExpenseCategory::class,
+        IncomeSource::class,
+        GoalContribution::class,
+        SavingGoal::class,
+        TransactionTemplate::class,
+        RecurringRule::class,
+        RecurringRuleWeekday::class,
+        RecurringOccurrence::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 
@@ -36,8 +53,13 @@ abstract class AppDB: RoomDatabase() {
         fun getInstance(context: Context): AppDB {
             return INSTANCE ?: synchronized(this) {
                 INSTANCE ?: Room.databaseBuilder(
-                    context.applicationContext, AppDB::class.java, "dialcash_db"
-                ).fallbackToDestructiveMigration().build().also { INSTANCE = it }
+                    context.applicationContext,
+                    AppDB::class.java,
+                    "dialcash_db"
+                )
+                    .addMigrations(MIGRATION_3_4)
+                    .build()
+                    .also { INSTANCE = it }
             }
         }
     }
