@@ -1,0 +1,26 @@
+package com.dialcadev.dialcash.features.incomes.domain.models
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "income_sources")
+data class IncomeSource (
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+    val name: String,
+
+    @ColumnInfo(name = "icon_type")
+    val iconType: String,
+
+    @ColumnInfo(name = "icon_value")
+    val iconValue: String,
+
+    val color: String? = null,
+
+    @ColumnInfo(name = "is_archived")
+    val isArchived: Boolean = false,
+
+    @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
+    val createdAt: String? = null
+)
