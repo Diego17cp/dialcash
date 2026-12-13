@@ -9,6 +9,7 @@ import com.dialcadev.dialcash.features.accounts.domain.models.Account
 import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
 import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 
 @Entity(
     tableName = "recurring_occurrences",
@@ -67,7 +68,7 @@ data class RecurringOccurrence(
     val scheduledDate: Long,
 
     val name: String,
-    val type: String, // "income" | "expense" | "transfer"
+    val type: TransactionType, // "income" | "expense" | "transfer"
     val amount: Double,
     val description: String? = null,
 

@@ -8,6 +8,7 @@ import androidx.room.PrimaryKey
 import com.dialcadev.dialcash.features.accounts.domain.models.Account
 import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
 import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 
 @Entity(
     tableName = "transaction_templates",
@@ -42,7 +43,7 @@ data class TransactionTemplate(
     val id: Int = 0,
 
     val name: String,
-    val type: String,
+    val type: TransactionType, // "income" | "expense" | "transfer"
 
     @ColumnInfo(name= "default_amount")
     val defaultAmount: Double,

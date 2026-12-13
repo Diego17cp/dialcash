@@ -64,7 +64,7 @@ data class Transaction(
     val id: Int = 0,
     @ColumnInfo(name = "account_id")
     val accountId: Int,
-    val type: String, // "income" | "expense" | "transfer"
+    val type: TransactionType, // "income" | "expense" | "transfer"
     val amount: Double,
     val date: Long = System.currentTimeMillis(), // Timestamp in milliseconds
     val description: String? = null,
