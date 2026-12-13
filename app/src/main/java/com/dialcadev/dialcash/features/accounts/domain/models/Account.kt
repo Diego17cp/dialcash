@@ -10,6 +10,7 @@ data class Account (
     val id: Int = 0,
     val name: String,
     val type: String,
+    // Initial balance, NOT current balance
     val balance: Double = 0.0,
     @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
     val createdAt: String? = null
