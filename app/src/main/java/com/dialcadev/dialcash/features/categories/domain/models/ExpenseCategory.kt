@@ -1,0 +1,29 @@
+package com.dialcadev.dialcash.features.categories.domain.models
+
+import androidx.room.ColumnInfo
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "expense_categories")
+data class ExpenseCategory(
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+    val name: String,
+
+    @ColumnInfo(name = "icon_type")
+    val iconType: String,
+
+    @ColumnInfo(name = "icon_value")
+    val iconValue: String,
+
+    val color: String? = null,
+
+    @ColumnInfo(name = "is_system")
+    val isSystem: Boolean = false,
+
+    @ColumnInfo(name = "is_archived")
+    val isArchived: Boolean = false,
+
+    @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
+    val createdAt: String? = null
+)
