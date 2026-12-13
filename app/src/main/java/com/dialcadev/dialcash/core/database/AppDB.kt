@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.TypeConverters
+import com.dialcadev.dialcash.core.database.converters.TransactionTypeConverter
 import com.dialcadev.dialcash.core.database.migrations.MIGRATION_3_4
 import com.dialcadev.dialcash.features.accounts.domain.models.Account
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
@@ -39,6 +41,10 @@ import com.dialcadev.dialcash.features.recurring_transactions.domain.models.Tran
     ],
     version = 4,
     exportSchema = true
+)
+
+@TypeConverters(
+    TransactionTypeConverter::class,
 )
 
 abstract class AppDB: RoomDatabase() {
