@@ -1,5 +1,6 @@
 package com.dialcadev.dialcash.features.transactions.domain.usecases
 
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.dialcadev.dialcash.features.transactions.domain.repositories.TransactionRepository
 import javax.inject.Inject
 
@@ -19,7 +20,7 @@ class AddIncomeUseCase @Inject constructor(
         return try {
             transactionRepository.insertTransaction(
                 amount = amount,
-                type = "income",
+                type = TransactionType.INCOME,
                 description = description,
                 date = date ?: System.currentTimeMillis(),
                 accountId = accountId,

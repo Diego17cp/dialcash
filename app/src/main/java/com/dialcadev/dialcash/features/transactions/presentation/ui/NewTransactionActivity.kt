@@ -65,7 +65,11 @@ class NewTransactionActivity : AppCompatActivity() {
         binding = NewTransactionActivityBinding.inflate(layoutInflater)
 
         val typeString = intent.getStringExtra("transaction_type")
-        transactionType = TransactionType.fromString(typeString)
+        transactionType = TransactionType.fromCodeOrNull(typeString)
+            ?: run {
+                finish()
+                return
+            }
         val appBarTitle = when (transactionType) {
             TransactionType.INCOME -> getString(R.string.new_income)
             TransactionType.EXPENSE -> getString(R.string.new_expense)
@@ -80,7 +84,9 @@ class NewTransactionActivity : AppCompatActivity() {
                     Box(Modifier.fillMaxSize()) {
                         AndroidView(
                             factory = { binding.root },
-                            modifier = Modifier.fillMaxSize().hazeSource(hazeState)
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .hazeSource(hazeState)
                         )
                         LiquidAppBar(
                             modifier = Modifier

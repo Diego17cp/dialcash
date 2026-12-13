@@ -6,6 +6,7 @@ import androidx.room.Query
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransferHistory
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 
 import kotlinx.coroutines.flow.Flow
 
@@ -15,7 +16,7 @@ interface TransactionDao {
     @Query("INSERT INTO transactions (amount, type, description, date, account_id, transfer_account_id, related_income_id) VALUES (:amount, :type, :description, :date, :accountId, :transferAccountId, :relatedIncomeId)")
     suspend fun insert(
         amount: Double,
-        type: String,
+        type: TransactionType,
         description: String,
         date: Long,
         accountId: Int,
@@ -27,7 +28,7 @@ interface TransactionDao {
     suspend fun update(
         id: Int,
         amount: Double,
-        type: String,
+        type: TransactionType,
         description: String,
         date: Long,
         accountId: Int,

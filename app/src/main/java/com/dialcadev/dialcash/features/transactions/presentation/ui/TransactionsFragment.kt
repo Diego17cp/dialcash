@@ -41,7 +41,6 @@ import com.dialcadev.dialcash.core.models.UserPreferences
 import com.dialcadev.dialcash.core.theme.AppTypography
 import com.dialcadev.dialcash.core.ui.UiChromeViewModel
 import com.dialcadev.dialcash.core.ui.components.AppBarAction
-import com.dialcadev.dialcash.core.ui.components.showTransactionDetailsBottomSheet
 import com.dialcadev.dialcash.core.ui.components.showTransactionFiltersBottomSheet
 import com.dialcadev.dialcash.databinding.FragmentTransactionsBinding
 import com.dialcadev.dialcash.features.transactions.presentation.ui.components.TransactionCard
@@ -57,7 +56,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.dialcadev.dialcash.core.ui.components.GlassIconButton
-import com.dialcadev.dialcash.core.ui.components.TransactionDetailsGlassBottomSheet
+import com.dialcadev.dialcash.features.transactions.presentation.ui.components.TransactionDetailsGlassBottomSheet
 import com.dialcadev.dialcash.core.utils.extensions.toCurrencyFormat
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.presentation.adapters.TransactionsAdapter

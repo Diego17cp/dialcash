@@ -3,12 +3,13 @@ package com.dialcadev.dialcash.features.transactions.domain.repositories
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransferHistory
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import kotlinx.coroutines.flow.Flow
 
 interface TransactionRepository {
     suspend fun insertTransaction(
         amount: Double,
-        type: String,
+        type: TransactionType,
         description: String,
         date: Long,
         accountId: Int,

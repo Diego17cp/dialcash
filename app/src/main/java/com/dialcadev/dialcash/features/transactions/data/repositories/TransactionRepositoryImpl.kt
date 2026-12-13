@@ -4,6 +4,7 @@ import com.dialcadev.dialcash.features.transactions.data.dao.TransactionDao
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransferHistory
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.dialcadev.dialcash.features.transactions.domain.repositories.TransactionRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
@@ -13,7 +14,7 @@ class TransactionRepositoryImpl @Inject constructor(
 ): TransactionRepository {
     override suspend fun insertTransaction(
         amount: Double,
-        type: String,
+        type: TransactionType,
         description: String,
         date: Long,
         accountId: Int,

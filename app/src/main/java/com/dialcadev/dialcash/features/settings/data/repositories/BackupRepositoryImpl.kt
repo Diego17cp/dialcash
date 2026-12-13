@@ -18,6 +18,7 @@ import com.dialcadev.dialcash.features.settings.data.models.backup.BackupBundleD
 import com.dialcadev.dialcash.features.settings.data.models.backup.BackupMetadata
 import com.dialcadev.dialcash.features.settings.data.models.backup.DataStoreBackup
 import com.dialcadev.dialcash.features.settings.data.models.backup.DatabaseBackup
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.google.gson.stream.JsonWriter
 import java.io.BufferedInputStream
 import java.io.InputStreamReader
@@ -118,12 +119,12 @@ class BackupRepositoryImpl @Inject constructor(
                         if (newAccountId != null) {
                             db.transactionDao().insert(
                                 accountId = newAccountId,
-                                type = originalTransaction.type ?: "expense",
+                                type = originalTransaction.type,
                                 amount = originalTransaction.amount,
                                 date = originalTransaction.date ?: System.currentTimeMillis(),
                                 description = originalTransaction.description ?: "",
                                 relatedIncomeId = newRelatedIncomeGroupId,
-                                transferAccountId = if (originalTransaction.type == "transfer") newTransferAccountId else null
+                                transferAccountId = if (originalTransaction.type == TransactionType.TRANSFER) newTransferAccountId else null
                             )
                         }
                     }

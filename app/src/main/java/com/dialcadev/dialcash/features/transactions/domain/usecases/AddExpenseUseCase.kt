@@ -3,6 +3,7 @@ package com.dialcadev.dialcash.features.transactions.domain.usecases
 import com.dialcadev.dialcash.core.domain.DatabaseTransactionRunner
 import com.dialcadev.dialcash.features.accounts.data.repositories.AccountRepository
 import com.dialcadev.dialcash.features.incomegroups.data.repositories.IncomeGroupRepository
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.dialcadev.dialcash.features.transactions.domain.repositories.TransactionRepository
 import javax.inject.Inject
 
@@ -32,7 +33,7 @@ class AddExpenseUseCase @Inject constructor(
                 }
                 transactionRepository.insertTransaction(
                     amount = amount,
-                    type = "expense",
+                    type = TransactionType.EXPENSE,
                     description = description,
                     date = date ?: System.currentTimeMillis(),
                     accountId = accountId,

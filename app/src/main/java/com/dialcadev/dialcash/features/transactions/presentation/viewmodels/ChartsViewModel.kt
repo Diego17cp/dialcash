@@ -7,6 +7,7 @@ import com.dialcadev.dialcash.features.accounts.domain.usecases.GetAllAccountsUs
 import com.dialcadev.dialcash.features.accounts.domain.usecases.GetAllAccountsWithBalanceUseCase
 import com.dialcadev.dialcash.features.incomegroups.domain.usecases.GetIncomeGroupByIdUseCase
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.dialcadev.dialcash.features.transactions.domain.usecases.GetBalanceAtDateUseCase
 import com.dialcadev.dialcash.features.transactions.domain.usecases.GetTransactionsBetweenUseCase
 import com.dialcadev.dialcash.features.transactions.domain.usecases.GetTransactionsForAccountBetweenUseCase
@@ -64,9 +65,9 @@ class ChartsViewModel @Inject constructor(
                 val endMonth = calendar.timeInMillis
                 getTransactionsBetweenUseCase(startMonth, endMonth)
             }.collect { transactions ->
-                val income = transactions.filter { it.type == "income" }.sumOf { it.amount }.toFloat()
-                val expense = transactions.filter { it.type == "expense" }.sumOf { it.amount }.toFloat()
-                val transfer = transactions.filter { it.type == "transfer" }.sumOf { it.amount }.toFloat()
+                val income = transactions.filter { it.type == TransactionType.INCOME }.sumOf { it.amount }.toFloat()
+                val expense = transactions.filter { it.type == TransactionType.EXPENSE }.sumOf { it.amount }.toFloat()
+                val transfer = transactions.filter { it.type == TransactionType.TRANSFER }.sumOf { it.amount }.toFloat()
                 _uiState.update {
                     it.copy(
                         monthTransactions = transactions,
@@ -101,7 +102,7 @@ class ChartsViewModel @Inject constructor(
                 val mapped = transactions.map { TransactionWithDetails(
                     id = it.id,
                     amount = it.amount,
-                    type = it.type,
+                    type = it.type.code,
                     date = it.date,
                     description = it.description,
                     accountName = getAccountByIdUseCase(it.accountId)?.name ?: "",

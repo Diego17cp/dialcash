@@ -1,4 +1,4 @@
-package com.dialcadev.dialcash.core.ui.components
+package com.dialcadev.dialcash.features.transactions.presentation.ui.components
 
 import android.app.DatePickerDialog
 import android.content.Context
@@ -15,6 +15,7 @@ import com.dialcadev.dialcash.features.accounts.domain.models.Account
 import com.dialcadev.dialcash.features.incomegroups.domain.models.IncomeGroup
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import java.util.Calendar
 
@@ -34,6 +35,9 @@ fun Context.showTransactionDetailsBottomSheet(
     var selectedAccountTo: Account? = null
     var selectedIncomeGroup: IncomeGroup? = null
     var selectedDateInMillis: Long = transaction.date
+    val transactionType = TransactionType.entries.firstOrNull() {
+        it.code == transaction.type
+    } ?: return
 
     fun showDatePicker() {
         val calendar = Calendar.getInstance().apply {
@@ -320,7 +324,7 @@ fun Context.showTransactionDetailsBottomSheet(
                 Transaction(
                     id = txId,
                     amount = transaction.amount,
-                    type = transaction.type ?: "expense",
+                    type = transactionType,
                     date = selectedDateInMillis,
                     description = transaction.description ?: "",
                     accountId = accountId,
@@ -353,7 +357,7 @@ fun Context.showTransactionDetailsBottomSheet(
             val updatedTx = Transaction(
                 id = transaction.id,
                 amount = newAmount,
-                type = transaction.type ?: "expense",
+                type = transactionType,
                 date = selectedDateInMillis,
                 description = newDescription,
                 accountId = newAccountId,

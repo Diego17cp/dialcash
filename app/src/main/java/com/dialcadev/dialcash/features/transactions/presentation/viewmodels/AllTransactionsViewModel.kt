@@ -150,7 +150,11 @@ class AllTransactionsViewModel @Inject constructor(
                     amount
                 )
 
-                else -> Result.success(Unit)
+                "income" -> Result.success(Unit)
+
+                else -> Result.failure(
+                    IllegalArgumentException("Unknown transaction type: $type")
+                )
             }
             result.fold(
                 onSuccess = { onResult(true, null) },

@@ -33,7 +33,7 @@ import com.dialcadev.dialcash.core.datastore.UserDataStore
 import com.dialcadev.dialcash.core.models.UserPreferences
 import com.dialcadev.dialcash.core.theme.AppTypography
 import com.dialcadev.dialcash.core.ui.UiChromeViewModel
-import com.dialcadev.dialcash.core.ui.components.TransactionDetailsGlassBottomSheet
+import com.dialcadev.dialcash.features.transactions.presentation.ui.components.TransactionDetailsGlassBottomSheet
 import com.dialcadev.dialcash.core.ui.components.showAccountDetailsBottomSheet
 import com.dialcadev.dialcash.core.utils.extensions.toCurrencyFormat
 import com.dialcadev.dialcash.databinding.FragmentHomeBinding

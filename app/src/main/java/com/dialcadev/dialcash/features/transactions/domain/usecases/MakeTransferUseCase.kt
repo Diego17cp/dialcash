@@ -2,6 +2,7 @@ package com.dialcadev.dialcash.features.transactions.domain.usecases
 
 import com.dialcadev.dialcash.core.domain.DatabaseTransactionRunner
 import com.dialcadev.dialcash.features.accounts.data.repositories.AccountRepository
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.dialcadev.dialcash.features.transactions.domain.repositories.TransactionRepository
 import javax.inject.Inject
 
@@ -31,7 +32,7 @@ class MakeTransferUseCase @Inject constructor(
                 transactionRepository.insertTransaction(
                     accountId = fromAccountId,
                     transferAccountId = toAccountId,
-                    type = "transfer",
+                    type = TransactionType.TRANSFER,
                     amount = amount,
                     description = description,
                     date = date ?: System.currentTimeMillis()

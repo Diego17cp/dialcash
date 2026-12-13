@@ -1,4 +1,4 @@
-package com.dialcadev.dialcash.core.ui.components
+package com.dialcadev.dialcash.features.transactions.presentation.ui.components
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.BorderStroke
@@ -52,12 +52,16 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dialcadev.dialcash.R
+import com.dialcadev.dialcash.core.ui.components.GlassAlertDialog
+import com.dialcadev.dialcash.core.ui.components.GlassBottomSheet
+import com.dialcadev.dialcash.core.ui.components.GlassIconButton
 import com.dialcadev.dialcash.core.utils.extensions.toCurrencyFormat
 import com.dialcadev.dialcash.core.utils.extensions.toReadableDate
 import com.dialcadev.dialcash.features.accounts.domain.models.Account
 import com.dialcadev.dialcash.features.incomegroups.domain.models.IncomeGroup
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import dev.chrisbanes.haze.HazeState
 import java.util.Calendar
 
@@ -119,6 +123,10 @@ fun TransactionDetailsGlassBottomSheet(
         "expense" -> R.drawable.ic_expense
         else -> R.drawable.ic_transfer_outline
     }
+
+    val transactionType = TransactionType.entries.firstOrNull() {
+        it.code == transaction.type
+    } ?: return
 
     val customTextFieldColors = OutlinedTextFieldDefaults.colors(
         focusedBorderColor = primaryColor,
@@ -201,7 +209,7 @@ fun TransactionDetailsGlassBottomSheet(
         val updatedTx = Transaction(
             id = transaction.id,
             amount = amountVal!!,
-            type = transaction.type ?: "expense",
+            type = transactionType,
             date = editDateInMillis,
             description = editDescriptionText.trim(),
             accountId = accountId!!,
@@ -259,7 +267,7 @@ fun TransactionDetailsGlassBottomSheet(
                         Transaction(
                             id = txId,
                             amount = transaction.amount,
-                            type = transaction.type ?: "expense",
+                            type = transactionType,
                             date = transaction.date,
                             description = transaction.description ?: "",
                             accountId = accountId,
