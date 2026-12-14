@@ -7,6 +7,7 @@ object IconColorParser {
         if (value == null) return null
         
         val normalized = value
+            .trim()
             .removePrefix("#")
             .uppercase()
         

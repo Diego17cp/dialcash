@@ -23,6 +23,8 @@ import androidx.compose.ui.platform.LocalDensity
 import com.dialcadev.dialcash.core.ui.icons.color.IconColorParser
 import com.dialcadev.dialcash.core.models.IconType
 import com.dialcadev.dialcash.core.ui.icons.resolver.IconAssetResolver
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 
 @Composable
 fun IconRenderer(
@@ -74,6 +76,10 @@ fun IconRenderer(
                 Box(
                     modifier = modifier
                         .size(size)
+                        .background(
+                            color = iconColor?.copy(alpha = 0.15f) ?: Color.Transparent,
+                            shape = CircleShape
+                        )
                         .then(semanticsModifier),
                     contentAlignment = Alignment.Center
                 ) {
