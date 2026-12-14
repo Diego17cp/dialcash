@@ -3,6 +3,7 @@ package com.dialcadev.dialcash.features.incomes.domain.models
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
+import com.dialcadev.dialcash.core.models.IconType
 
 @Entity(tableName = "income_sources")
 data class IncomeSource (
@@ -11,7 +12,7 @@ data class IncomeSource (
     val name: String,
 
     @ColumnInfo(name = "icon_type")
-    val iconType: String,
+    val iconType: IconType, // "asset" | "emoji"
 
     @ColumnInfo(name = "icon_value")
     val iconValue: String,

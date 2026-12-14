@@ -8,6 +8,7 @@ import androidx.room.TypeConverters
 import com.dialcadev.dialcash.core.database.converters.GoalTypeConverters
 import com.dialcadev.dialcash.core.database.converters.RecurringTransactionTypeConverters
 import com.dialcadev.dialcash.core.database.converters.TransactionTypeConverter
+import com.dialcadev.dialcash.core.database.converters.IconTypeConverter
 import com.dialcadev.dialcash.core.database.migrations.MIGRATION_3_4
 import com.dialcadev.dialcash.features.accounts.domain.models.Account
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
@@ -48,10 +49,11 @@ import com.dialcadev.dialcash.features.recurring_transactions.domain.models.Tran
 @TypeConverters(
     TransactionTypeConverter::class,
     GoalTypeConverters::class,
-    RecurringTransactionTypeConverters::class
+    RecurringTransactionTypeConverters::class,
+    IconTypeConverter::class
 )
 
-abstract class AppDB: RoomDatabase() {
+abstract class AppDB : RoomDatabase() {
     abstract fun accountDao(): AccountDao
     abstract fun transactionDao(): TransactionDao
     abstract fun incomeGroupDao(): IncomeGroupDao
