@@ -39,7 +39,7 @@ data class GoalContribution(
 
     val amount: Double,
 
-    val type: String, // "contribution" | "withdrawal"
+    val type: GoalContributionType, // "contribution" | "withdrawal"
 
     val date: Long = System.currentTimeMillis(),
     val description: String? = null,

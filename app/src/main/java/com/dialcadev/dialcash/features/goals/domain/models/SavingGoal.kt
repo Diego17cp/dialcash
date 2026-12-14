@@ -26,7 +26,7 @@ data class SavingGoal(
 
     val color: String? = null,
 
-    val status: String = "active", // "active" | "paused" | "cancelled" // completed state must be memory dynamic
+    val status: SavingGoalStatus = SavingGoalStatus.ACTIVE, // "active" | "paused" | "cancelled" // completed state must be memory dynamic
 
     @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
     val createdAt: String? = null,

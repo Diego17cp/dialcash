@@ -28,7 +28,7 @@ data class RecurringRule(
     @ColumnInfo(name = "template_id")
     val templateId: Int,
 
-    val frequency: String, // "daily" | "weekly" | "monthly" | "yearly"
+    val frequency: RecurrencyFrequency, // "daily" | "weekly" | "monthly" | "yearly"
 
     @ColumnInfo(name = "interval")
     val interval: Int = 1,
@@ -37,7 +37,7 @@ data class RecurringRule(
     val dayOfMonth: Int? = null,
 
     @ColumnInfo(name = "month_day_policy")
-    val monthDayPolicy: String = "last_day", // "last_day" | "skip"
+    val monthDayPolicy: MonthDayPolicy = MonthDayPolicy.LAST_DAY, // "last_day" | "skip"
 
     @ColumnInfo(name = "start_date")
     val startDate: Long,
@@ -45,7 +45,7 @@ data class RecurringRule(
     @ColumnInfo(name = "end_date")
     val endDate: Long? = null,
 
-    val status: String = "active", // "active" | "paused" | "cancelled"
+    val status: RecurringRuleStatus = RecurringRuleStatus.ACTIVE, // "active" | "paused" | "cancelled"
 
     @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
     val createdAt: String? = null,

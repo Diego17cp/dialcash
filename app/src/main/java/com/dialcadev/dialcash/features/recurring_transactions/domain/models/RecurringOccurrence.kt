@@ -84,7 +84,7 @@ data class RecurringOccurrence(
     @ColumnInfo(name = "transaction_id")
     val transactionId: Int? = null,
 
-    val status: String = "pending", // "pending" | "confirmed" | "skipped"
+    val status: RecurringOccurrenceStatus = RecurringOccurrenceStatus.PENDING, // "pending" | "confirmed" | "skipped"
 
     @ColumnInfo(name = "created_at", defaultValue = "CURRENT_TIMESTAMP")
     val createdAt: String? = null,
