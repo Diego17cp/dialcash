@@ -5,6 +5,7 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import androidx.sqlite.db.SupportSQLiteDatabase
 import com.dialcadev.dialcash.core.database.converters.GoalTypeConverters
 import com.dialcadev.dialcash.core.database.converters.RecurringTransactionTypeConverters
 import com.dialcadev.dialcash.core.database.converters.TransactionTypeConverter
@@ -26,6 +27,7 @@ import com.dialcadev.dialcash.features.recurring_transactions.domain.models.Recu
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRule
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRuleWeekday
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.TransactionTemplate
+import com.dialcadev.dialcash.features.categories.data.seeding.ExpenseCategorySeeder
 
 @Database(
     entities = [
@@ -60,6 +62,12 @@ abstract class AppDB : RoomDatabase() {
     abstract fun checkpointDao(): CheckpointDao
 
     companion object {
+        private val DATABASE_CALLBACK = object : RoomDatabase.Callback() {
+            override fun onOpen(db: SupportSQLiteDatabase) {
+                super.onOpen(db)
+                ExpenseCategorySeeder.seed(db)
+            }
+        }
         @Volatile
         private var INSTANCE: AppDB? = null
         fun getInstance(context: Context): AppDB {
@@ -70,6 +78,7 @@ abstract class AppDB : RoomDatabase() {
                     "dialcash_db"
                 )
                     .addMigrations(MIGRATION_3_4)
+                    .addCallback(DATABASE_CALLBACK)
                     .build()
                     .also { INSTANCE = it }
             }
