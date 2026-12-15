@@ -40,6 +40,7 @@ import com.dialcadev.dialcash.features.transactions.domain.models.TransactionTyp
     ],
     indices = [
         Index(value = ["account_id"]),
+        Index(value = ["transfer_account_id"]),
         Index(value = ["expense_category_id"]),
         Index(value = ["income_source_id"])
     ]
