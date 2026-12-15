@@ -32,6 +32,9 @@ import com.dialcadev.dialcash.features.categories.data.dao.ExpenseCategoryDao
 import com.dialcadev.dialcash.features.goals.data.dao.GoalContributionDao
 import com.dialcadev.dialcash.features.goals.data.dao.SavingGoalDao
 import com.dialcadev.dialcash.features.incomes.data.dao.IncomeSourceDao
+import com.dialcadev.dialcash.features.recurring_transactions.data.dao.RecurringRuleDao
+import com.dialcadev.dialcash.features.recurring_transactions.data.dao.RecurringOccurrenceDao
+import com.dialcadev.dialcash.features.recurring_transactions.data.dao.TransactionTemplateDao
 
 @Database(
     entities = [
@@ -68,6 +71,9 @@ abstract class AppDB : RoomDatabase() {
     abstract fun incomeSourceDao(): IncomeSourceDao
     abstract fun savingGoalDao(): SavingGoalDao
     abstract fun goalContributionDao(): GoalContributionDao
+    abstract fun transactionTemplateDao(): TransactionTemplateDao
+    abstract fun recurringRuleDao(): RecurringRuleDao
+    abstract fun recurringOccurrenceDao(): RecurringOccurrenceDao
 
     companion object {
         private val DATABASE_CALLBACK = object : RoomDatabase.Callback() {
