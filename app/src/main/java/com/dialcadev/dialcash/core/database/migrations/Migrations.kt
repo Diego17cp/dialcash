@@ -415,7 +415,7 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                 FOREIGN KEY (transaction_id)
                     REFERENCES transactions(id)
                     ON UPDATE NO ACTION
-                    ON DELETE SET_NULL
+                    ON DELETE SET NULL
             )
         """.trimIndent()
         )

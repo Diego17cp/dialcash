@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 4,
-    "identityHash": "1fc3bdeb7c44780b73961c4486484946",
+    "identityHash": "c661fc779e66ce5c262e7a1b1a2f6f2e",
     "entities": [
       {
         "tableName": "accounts",
@@ -450,7 +450,7 @@
       },
       {
         "tableName": "goal_contributions",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `goal_id` INTEGER NOT NULL, `transaction_id` INTEGER, `amount` REAL NOT NULL, `type` TEXT NOT NULL, `date` INTEGER NOT NULL, `description` TEXT, `created_at` TEXT DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(`goal_id`) REFERENCES `saving_goals`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`transaction_id`) REFERENCES `transactions`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `goal_id` INTEGER NOT NULL, `transaction_id` INTEGER, `amount` REAL NOT NULL, `type` TEXT NOT NULL, `date` INTEGER NOT NULL, `description` TEXT, `created_at` TEXT DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(`goal_id`) REFERENCES `saving_goals`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`transaction_id`) REFERENCES `transactions`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
         "fields": [
           {
             "fieldPath": "id",
@@ -539,7 +539,7 @@
           },
           {
             "table": "transactions",
-            "onDelete": "CASCADE",
+            "onDelete": "SET NULL",
             "onUpdate": "NO ACTION",
             "columns": [
               "transaction_id"
@@ -627,7 +627,7 @@
       },
       {
         "tableName": "transaction_templates",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `default_amount` REAL NOT NULL, `description` TEXT, `account_id` INTEGER, `expense_category_id` INTEGER, `income_source_id` INTEGER, `is_archived` INTEGER NOT NULL, `created_at` TEXT DEFAULT CURRENT_TIMESTAMP, `updated_at` TEXT DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(`account_id`) REFERENCES `accounts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`expense_category_id`) REFERENCES `expense_categories`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`income_source_id`) REFERENCES `income_sources`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `default_amount` REAL NOT NULL, `description` TEXT, `account_id` INTEGER, `transfer_account_id` INTEGER, `expense_category_id` INTEGER, `income_source_id` INTEGER, `is_archived` INTEGER NOT NULL, `created_at` TEXT DEFAULT CURRENT_TIMESTAMP, `updated_at` TEXT DEFAULT CURRENT_TIMESTAMP, FOREIGN KEY(`account_id`) REFERENCES `accounts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`transfer_account_id`) REFERENCES `accounts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`expense_category_id`) REFERENCES `expense_categories`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`income_source_id`) REFERENCES `income_sources`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
         "fields": [
           {
             "fieldPath": "id",
@@ -661,6 +661,11 @@
           {
             "fieldPath": "accountId",
             "columnName": "account_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "transferAccountId",
+            "columnName": "transfer_account_id",
             "affinity": "INTEGER"
           },
           {
@@ -709,6 +714,15 @@
             "createSql": "CREATE INDEX IF NOT EXISTS `index_transaction_templates_account_id` ON `${TABLE_NAME}` (`account_id`)"
           },
           {
+            "name": "index_transaction_templates_transfer_account_id",
+            "unique": false,
+            "columnNames": [
+              "transfer_account_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_transaction_templates_transfer_account_id` ON `${TABLE_NAME}` (`transfer_account_id`)"
+          },
+          {
             "name": "index_transaction_templates_expense_category_id",
             "unique": false,
             "columnNames": [
@@ -734,6 +748,17 @@
             "onUpdate": "NO ACTION",
             "columns": [
               "account_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "accounts",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "transfer_account_id"
             ],
             "referencedColumns": [
               "id"
@@ -914,7 +939,7 @@
       },
       {
         "tableName": "recurring_occurrences",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `recurring_rule_id` INTEGER NOT NULL, `scheduled_date` INTEGER NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `amount` REAL NOT NULL, `description` TEXT, `account_id` INTEGER, `expense_category_id` INTEGER, `income_source_id` INTEGER, `transaction_id` INTEGER, `status` TEXT NOT NULL, `created_at` TEXT DEFAULT CURRENT_TIMESTAMP, `resolved_at` TEXT, FOREIGN KEY(`recurring_rule_id`) REFERENCES `recurring_rules`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`transaction_id`) REFERENCES `transactions`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`account_id`) REFERENCES `accounts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`expense_category_id`) REFERENCES `expense_categories`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`income_source_id`) REFERENCES `income_sources`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `recurring_rule_id` INTEGER NOT NULL, `scheduled_date` INTEGER NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, `amount` REAL NOT NULL, `description` TEXT, `account_id` INTEGER, `transfer_account_id` INTEGER, `expense_category_id` INTEGER, `income_source_id` INTEGER, `transaction_id` INTEGER, `status` TEXT NOT NULL, `created_at` TEXT DEFAULT CURRENT_TIMESTAMP, `resolved_at` TEXT, FOREIGN KEY(`recurring_rule_id`) REFERENCES `recurring_rules`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`transaction_id`) REFERENCES `transactions`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`account_id`) REFERENCES `accounts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`transfer_account_id`) REFERENCES `accounts`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`expense_category_id`) REFERENCES `expense_categories`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL , FOREIGN KEY(`income_source_id`) REFERENCES `income_sources`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
         "fields": [
           {
             "fieldPath": "id",
@@ -960,6 +985,11 @@
           {
             "fieldPath": "accountId",
             "columnName": "account_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "transferAccountId",
+            "columnName": "transfer_account_id",
             "affinity": "INTEGER"
           },
           {
@@ -1031,6 +1061,15 @@
             "createSql": "CREATE INDEX IF NOT EXISTS `index_recurring_occurrences_account_id` ON `${TABLE_NAME}` (`account_id`)"
           },
           {
+            "name": "index_recurring_occurrences_transfer_account_id",
+            "unique": false,
+            "columnNames": [
+              "transfer_account_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_recurring_occurrences_transfer_account_id` ON `${TABLE_NAME}` (`transfer_account_id`)"
+          },
+          {
             "name": "index_recurring_occurrences_expense_category_id",
             "unique": false,
             "columnNames": [
@@ -1094,6 +1133,17 @@
             ]
           },
           {
+            "table": "accounts",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "transfer_account_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
             "table": "expense_categories",
             "onDelete": "SET NULL",
             "onUpdate": "NO ACTION",
@@ -1120,7 +1170,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '1fc3bdeb7c44780b73961c4486484946')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'c661fc779e66ce5c262e7a1b1a2f6f2e')"
     ]
   }
 }
