@@ -33,6 +33,12 @@ import com.dialcadev.dialcash.features.transactions.domain.models.TransactionTyp
             onDelete = ForeignKey.SET_NULL
         ),
         ForeignKey(
+            entity = Account::class,
+            parentColumns = ["id"],
+            childColumns = ["transfer_account_id"],
+            onDelete = ForeignKey.SET_NULL
+        ),
+        ForeignKey(
             entity = ExpenseCategory::class,
             parentColumns = ["id"],
             childColumns = ["expense_category_id"],
@@ -74,6 +80,9 @@ data class RecurringOccurrence(
 
     @ColumnInfo(name = "account_id")
     val accountId: Int? = null,
+
+    @ColumnInfo(name = "transfer_account_id")
+    val transferAccountId: Int? = null,
 
     @ColumnInfo(name = "expense_category_id")
     val expenseCategoryId: Int? = null,

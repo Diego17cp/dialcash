@@ -20,6 +20,12 @@ import com.dialcadev.dialcash.features.transactions.domain.models.TransactionTyp
             onDelete = ForeignKey.SET_NULL
         ),
         ForeignKey(
+            entity = Account::class,
+            parentColumns = ["id"],
+            childColumns = ["transfer_account_id"],
+            onDelete = ForeignKey.SET_NULL
+        ),
+        ForeignKey(
             entity = ExpenseCategory::class,
             parentColumns = ["id"],
             childColumns = ["expense_category_id"],
@@ -45,13 +51,16 @@ data class TransactionTemplate(
     val name: String,
     val type: TransactionType, // "income" | "expense" | "transfer"
 
-    @ColumnInfo(name= "default_amount")
+    @ColumnInfo(name = "default_amount")
     val defaultAmount: Double,
 
     val description: String? = null,
 
     @ColumnInfo(name = "account_id")
     val accountId: Int? = null,
+
+    @ColumnInfo(name = "transfer_account_id")
+    val transferAccountId: Int? = null,
 
     @ColumnInfo(name = "expense_category_id")
     val expenseCategoryId: Int? = null,

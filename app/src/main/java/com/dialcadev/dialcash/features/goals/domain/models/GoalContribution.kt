@@ -20,7 +20,7 @@ import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
             entity = Transaction::class,
             parentColumns = ["id"],
             childColumns = ["transaction_id"],
-            onDelete = ForeignKey.CASCADE
+            onDelete = ForeignKey.SET_NULL
         )
     ],
     indices = [

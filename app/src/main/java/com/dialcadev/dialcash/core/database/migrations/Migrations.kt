@@ -26,7 +26,7 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
             ON expense_categories(system_key)
         """.trimIndent()
         )
-        
+
         db.execSQL(
             """
             CREATE TABLE income_sources (
@@ -49,6 +49,7 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                 default_amount REAL NOT NULL,
                 description TEXT,
                 account_id INTEGER,
+                transfer_account_id INTEGER,
                 expense_category_id INTEGER,
                 income_source_id INTEGER,
                 is_archived INTEGER NOT NULL,
@@ -56,6 +57,11 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                 updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
                 
                 FOREIGN KEY (account_id)
+                    REFERENCES accounts(id)
+                    ON UPDATE NO ACTION
+                    ON DELETE SET NULL,
+                    
+                FOREIGN KEY (transfer_account_id)
                     REFERENCES accounts(id)
                     ON UPDATE NO ACTION
                     ON DELETE SET NULL,
@@ -76,6 +82,12 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
             """
             CREATE INDEX index_transaction_templates_account_id
             ON transaction_templates(account_id)
+        """.trimIndent()
+        )
+        db.execSQL(
+            """
+            CREATE INDEX index_transaction_templates_transfer_account_id
+            ON transaction_templates(transfer_account_id)
         """.trimIndent()
         )
         db.execSQL(
@@ -280,6 +292,7 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                     amount REAL NOT NULL,
                     description TEXT,
                     account_id INTEGER,
+                    transfer_account_id INTEGER,
                     expense_category_id INTEGER,
                     income_source_id INTEGER,
                     transaction_id INTEGER,
@@ -298,6 +311,11 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                     ON DELETE SET NULL,
                     
                     FOREIGN KEY (account_id)
+                    REFERENCES accounts(id)
+                    ON UPDATE NO ACTION
+                    ON DELETE SET NULL,
+                    
+                    FOREIGN KEY (transfer_account_id)
                     REFERENCES accounts(id)
                     ON UPDATE NO ACTION
                     ON DELETE SET NULL,
@@ -331,6 +349,12 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
             """
             CREATE INDEX index_recurring_occurrences_account_id
             ON recurring_occurrences(account_id)
+        """.trimIndent()
+        )
+        db.execSQL(
+            """
+            CREATE INDEX index_recurring_occurrences_transfer_account_id
+            ON recurring_occurrences(transfer_account_id)
         """.trimIndent()
         )
         db.execSQL(
@@ -391,7 +415,7 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                 FOREIGN KEY (transaction_id)
                     REFERENCES transactions(id)
                     ON UPDATE NO ACTION
-                    ON DELETE CASCADE
+                    ON DELETE SET_NULL
             )
         """.trimIndent()
         )
