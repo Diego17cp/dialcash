@@ -28,6 +28,10 @@ import com.dialcadev.dialcash.features.recurring_transactions.domain.models.Recu
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRuleWeekday
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.TransactionTemplate
 import com.dialcadev.dialcash.features.categories.data.seeding.ExpenseCategorySeeder
+import com.dialcadev.dialcash.features.categories.data.dao.ExpenseCategoryDao
+import com.dialcadev.dialcash.features.goals.data.dao.GoalContributionDao
+import com.dialcadev.dialcash.features.goals.data.dao.SavingGoalDao
+import com.dialcadev.dialcash.features.incomes.data.dao.IncomeSourceDao
 
 @Database(
     entities = [
@@ -60,6 +64,10 @@ abstract class AppDB : RoomDatabase() {
     abstract fun transactionDao(): TransactionDao
     abstract fun incomeGroupDao(): IncomeGroupDao
     abstract fun checkpointDao(): CheckpointDao
+    abstract fun expenseCategoryDao(): ExpenseCategoryDao
+    abstract fun incomeSourceDao(): IncomeSourceDao
+    abstract fun savingGoalDao(): SavingGoalDao
+    abstract fun goalContributionDao(): GoalContributionDao
 
     companion object {
         private val DATABASE_CALLBACK = object : RoomDatabase.Callback() {

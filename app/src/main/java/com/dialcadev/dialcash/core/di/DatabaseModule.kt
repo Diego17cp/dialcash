@@ -25,4 +25,12 @@ object DatabaseModule {
     fun provideIncomeGroupDao(db: AppDB) = db.incomeGroupDao()
     @Provides
     fun provideCheckpointDao(db: AppDB) = db.checkpointDao()
+    @Provides
+    fun provideExpenseCategoryDao(db: AppDB) = db.expenseCategoryDao()
+    @Provides
+    fun provideIncomeSourceDao(db: AppDB) = db.incomeSourceDao()
+    @Provides
+    fun provideSavingGoalDao(db: AppDB) = db.savingGoalDao()
+    @Provides
+    fun provideGoalContributionDao(db: AppDB) = db.goalContributionDao()
 }
