@@ -14,11 +14,19 @@ val MIGRATION_3_4 = object : Migration(3, 4) {
                 icon_value TEXT NOT NULL,
                 color TEXT,
                 is_system INTEGER NOT NULL,
+                system_key TEXT,
                 is_archived INTEGER NOT NULL,
                 created_at TEXT DEFAULT CURRENT_TIMESTAMP
             )
         """.trimIndent()
         )
+        db.execSQL(
+            """
+            CREATE UNIQUE INDEX index_expense_categories_system_key
+            ON expense_categories(system_key)
+        """.trimIndent()
+        )
+        
         db.execSQL(
             """
             CREATE TABLE income_sources (

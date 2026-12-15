@@ -2,10 +2,16 @@ package com.dialcadev.dialcash.features.categories.domain.models
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity
+import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.dialcadev.dialcash.core.models.IconType
 
-@Entity(tableName = "expense_categories")
+@Entity(
+    tableName = "expense_categories",
+    indices = [
+        Index(value = ["system_key"], unique = true)
+    ]
+)
 data class ExpenseCategory(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
@@ -22,6 +28,9 @@ data class ExpenseCategory(
     @ColumnInfo(name = "is_system")
     val isSystem: Boolean = false,
 
+    @ColumnInfo(name = "system_key")
+    val systemKey: String? = null,
+    
     @ColumnInfo(name = "is_archived")
     val isArchived: Boolean = false,
 
