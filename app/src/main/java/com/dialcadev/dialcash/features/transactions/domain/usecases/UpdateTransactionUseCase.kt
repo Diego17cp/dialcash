@@ -14,7 +14,9 @@ class UpdateTransactionUseCase @Inject constructor(
         amount: Double,
         description: String,
         date: Long?,
-        relatedIncomeId: Int?
+        relatedIncomeId: Int?,
+        expenseCategoryId: Int? = null,
+        incomeSourceId: Int? = null
     ) : Result<Unit> {
         val existingTransaction = repository.getTransactionById(transactionId)
             ?: return Result.failure(NoSuchElementException("Transaction with id=$transactionId not found"))
@@ -31,7 +33,9 @@ class UpdateTransactionUseCase @Inject constructor(
             amount = amount,
             description = description.trim(),
             date = date ?: existingTransaction.date,
-            relatedIncomeId = relatedIncomeId
+            relatedIncomeId = relatedIncomeId,
+            expenseCategoryId = expenseCategoryId,
+            incomeSourceId = incomeSourceId
         )
         return try {
             repository.updateTransaction(updatedTransaction)

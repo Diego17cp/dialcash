@@ -14,7 +14,10 @@ interface TransactionRepository {
         date: Long,
         accountId: Int,
         transferAccountId: Int? = null,
-        relatedIncomeId: Int? = null
+        relatedIncomeId: Int? = null,
+        expenseCategoryId: Int? = null,
+        incomeSourceId: Int? = null,
+        templateId: Int? = null
     )
 
     suspend fun updateTransaction(transaction: Transaction)

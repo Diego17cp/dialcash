@@ -19,7 +19,10 @@ class TransactionRepositoryImpl @Inject constructor(
         date: Long,
         accountId: Int,
         transferAccountId: Int?,
-        relatedIncomeId: Int?
+        relatedIncomeId: Int?,
+        expenseCategoryId: Int?,
+        incomeSourceId: Int?,
+        templateId: Int?
     ) {
         transactionDao.insert(
             accountId = accountId,
@@ -28,6 +31,9 @@ class TransactionRepositoryImpl @Inject constructor(
             date = date,
             description = description,
             relatedIncomeId = relatedIncomeId,
+            expenseCategoryId = expenseCategoryId,
+            incomeSourceId = incomeSourceId,
+            templateId = templateId,
             transferAccountId = transferAccountId
         )
     }
@@ -41,7 +47,10 @@ class TransactionRepositoryImpl @Inject constructor(
             transaction.date,
             transaction.accountId,
             transaction.transferAccountId,
-            transaction.relatedIncomeId
+            transaction.relatedIncomeId,
+            transaction.expenseCategoryId,
+            transaction.incomeSourceId,
+            transaction.templateId
         )
     }
     override suspend fun deleteTransaction(transaction: Transaction) {
@@ -58,7 +67,10 @@ class TransactionRepositoryImpl @Inject constructor(
                 date = transaction.date,
                 description = transaction.description ?: "",
                 relatedIncomeId = transaction.relatedIncomeId,
-                transferAccountId = transaction.transferAccountId
+                transferAccountId = transaction.transferAccountId,
+                expenseCategoryId = transaction.expenseCategoryId,
+                incomeSourceId = transaction.incomeSourceId,
+                templateId = transaction.templateId
             )
         }
     }

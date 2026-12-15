@@ -13,7 +13,33 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface TransactionDao {
 
-    @Query("INSERT INTO transactions (amount, type, description, date, account_id, transfer_account_id, related_income_id) VALUES (:amount, :type, :description, :date, :accountId, :transferAccountId, :relatedIncomeId)")
+    @Query(
+        """
+        INSERT INTO transactions (
+            amount, 
+            type, 
+            description, 
+            date, 
+            account_id, 
+            transfer_account_id, 
+            related_income_id,
+            expense_category_id,
+            income_source_id,
+            template_id
+        ) VALUES (
+            :amount, 
+            :type, 
+            :description, 
+            :date, 
+            :accountId, 
+            :transferAccountId, 
+            :relatedIncomeId,
+            :expenseCategoryId,
+            :incomeSourceId,
+            :templateId
+        )
+    """
+    )
     suspend fun insert(
         amount: Double,
         type: TransactionType,
@@ -21,10 +47,28 @@ interface TransactionDao {
         date: Long,
         accountId: Int,
         transferAccountId: Int?,
-        relatedIncomeId: Int?
+        relatedIncomeId: Int?,
+        expenseCategoryId: Int?,
+        incomeSourceId: Int?,
+        templateId: Int?
     ): Long
 
-    @Query("UPDATE transactions SET amount = :amount, type = :type, description = :description, date = :date, account_id = :accountId, transfer_account_id = :transferAccountId, related_income_id = :relatedIncomeId WHERE id = :id")
+    @Query(
+        """
+        UPDATE transactions SET
+            amount = :amount, 
+            type = :type, 
+            description = :description, 
+            date = :date, 
+            account_id = :accountId, 
+            transfer_account_id = :transferAccountId, 
+            related_income_id = :relatedIncomeId,
+            expense_category_id = :expenseCategoryId,
+            income_source_id = :incomeSourceId,
+            template_id = :templateId
+        WHERE id = :id
+    """
+    )
     suspend fun update(
         id: Int,
         amount: Double,
@@ -33,7 +77,10 @@ interface TransactionDao {
         date: Long,
         accountId: Int,
         transferAccountId: Int?,
-        relatedIncomeId: Int?
+        relatedIncomeId: Int?,
+        expenseCategoryId: Int?,
+        incomeSourceId: Int?,
+        templateId: Int?
     )
 
     @Delete
