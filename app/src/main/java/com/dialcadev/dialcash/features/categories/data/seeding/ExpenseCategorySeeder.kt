@@ -25,7 +25,7 @@ object ExpenseCategorySeeder {
                     INSERT_CATEGORY,
                     arrayOf(
                         seed.name,
-                        seed.iconType.name,
+                        seed.iconType.code,
                         seed.iconValue,
                         seed.color,
                         seed.key
