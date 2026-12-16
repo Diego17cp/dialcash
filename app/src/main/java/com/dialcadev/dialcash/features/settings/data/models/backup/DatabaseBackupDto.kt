@@ -1,5 +1,7 @@
 package com.dialcadev.dialcash.features.settings.data.models.backup
 
+import com.dialcadev.dialcash.features.settings.data.models.backup.entities.*
+
 data class DatabaseBackupDto(
     val accounts: List<AccountBackupDto>,
     val transactions: List<TransactionBackupDto>,

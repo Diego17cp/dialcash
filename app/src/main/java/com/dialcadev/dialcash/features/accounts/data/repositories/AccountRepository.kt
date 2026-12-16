@@ -18,7 +18,7 @@ class AccountRepository @Inject constructor(
     suspend fun getAccountById(accountId: Int): Account? = accountDao.getAccountById(accountId)
     suspend fun getAccountByName(name: String): Account? = accountDao.getAccountByName(name)
     suspend fun getAccountCount(): Int = accountDao.getAccountCount()
-    suspend fun insertAccountsBatch(accounts: List<Account>) = accountDao.insertBatch(accounts)
+    // suspend fun insertAccountsBatch(accounts: List<Account>) = accountDao.insertBatch(accounts)
     suspend fun getAccountBalance(accountId: Int): Double? {
         return accountDao.getAccountBalance(accountId)
     }

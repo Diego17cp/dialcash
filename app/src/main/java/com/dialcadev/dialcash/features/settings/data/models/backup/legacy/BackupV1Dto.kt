@@ -33,14 +33,14 @@ data class AccountV1Dto(
     val name: String,
     val type: String,
     val balance: Double,
-    val created: String?,
+    val createdAt: String?,
 )
 
 data class IncomeGroupV1Dto(
     val id: Int,
     val name: String,
     val amount: Double,
-    val created: String?,
+    val createdAt: String?,
 )
 
 data class TransactionV1Dto(

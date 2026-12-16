@@ -17,19 +17,18 @@ import androidx.core.net.toUri
 import androidx.room.withTransaction
 import com.dialcadev.dialcash.BuildConfig
 import com.dialcadev.dialcash.features.settings.data.models.backup.BackupBundleDto
-import com.dialcadev.dialcash.features.settings.data.models.backup.BackupMetadata
-import com.dialcadev.dialcash.features.settings.data.models.backup.DataStoreBackup
-import com.dialcadev.dialcash.features.settings.data.models.backup.DatabaseBackup
+import com.dialcadev.dialcash.features.settings.data.models.backup.BackupMetadataDto
+import com.dialcadev.dialcash.features.settings.data.models.backup.DatabaseBackupDto
+import com.dialcadev.dialcash.features.settings.data.models.backup.BackupPreferencesDto
+import com.dialcadev.dialcash.features.settings.data.models.backup.BackupCountsDto
 import com.dialcadev.dialcash.features.settings.data.migrations.BackupMigrationManager
 import com.dialcadev.dialcash.features.settings.data.validators.BackupValidator
 import com.dialcadev.dialcash.features.settings.data.mappers.BackupMapper
-import com.dialcadev.dialcash.features.settings.data.models.backup.DatabaseBackupDto
 import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
 import com.google.gson.stream.JsonWriter
 import java.io.BufferedInputStream
 import java.io.InputStreamReader
 import java.io.OutputStreamWriter
-import android.net.Uri
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -39,8 +38,8 @@ class BackupRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val db: AppDB,
     private val userDataStore: UserDataStore,
-    private val backupMigrationManager: BackupMigrationManager = BackupMigrationManager(),
-    private val backupValidator: BackupValidator = BackupValidator()
+    private val backupMigrationManager: BackupMigrationManager,
+    private val backupValidator: BackupValidator
 ) : BackupRepository {
     private val gson = GsonBuilder().setPrettyPrinting().create()
     override suspend fun exportBackup(uriString: String) {
@@ -51,29 +50,29 @@ class BackupRepositoryImpl @Inject constructor(
                 val accounts = db.accountDao().getAllAccounts().first()
                 val transactions = db.transactionDao().getAllTransactions().first()
                 val incomeGroups = db.incomeGroupDao().getAllIncomeGroups().first()
-                val expenseCategories = db.expenseCategoryDao().getAllExpenseCategories().first()
-                val incomeSources = db.incomeSourceDao().getAllIncomeSources().first()
-                val savingGoals = db.savingGoalDao().getAllSavingGoals().first()
-                val goalContributions = db.goalContributionDao().getAllContributions().first()
-                val transactionTemplates = db.transactionTemplateDao().getAllTemplates().first()
-                val recurringRules = db.recurringRuleDao().getAllRecurringRules().first()
-                val recurringRuleWeekdays = db.recurringRuleWeekdayDao().getAllWeekdays().first()
+                val expenseCategories = db.expenseCategoryDao().getAll().first()
+                val incomeSources = db.incomeSourceDao().getAll().first()
+                val savingGoals = db.savingGoalDao().getAll().first()
+                val goalContributions = db.goalContributionDao().getAll().first()
+                val transactionTemplates = db.transactionTemplateDao().getAll().first()
+                val recurringRules = db.recurringRuleDao().getAll().first()
+                val recurringRuleWeekdays = db.recurringRuleDao().getAllWeekdays()
                 val recurringOccurrences =
                     db.recurringOccurrenceDao().getBetween(Long.MIN_VALUE, Long.MAX_VALUE).first()
 
                 with(BackupMapper) {
                     DatabaseBackupDto(
-                        accounts = accounts.map { it.toDto() },
-                        transactions = transactions.map { it.toDto() },
-                        incomeGroups = incomeGroups.map { it.toDto() },
-                        expenseCategories = expenseCategories.map { it.toDto() },
-                        incomeSources = incomeSources.map { it.toDto() },
-                        savingGoals = savingGoals.map { it.toDto() },
-                        goalContributions = goalContributions.map { it.toDto() },
-                        transactionTemplates = transactionTemplates.map { it.toDto() },
-                        recurringRules = recurringRules.map { it.toDto() },
-                        recurringRuleWeekdays = recurringRuleWeekdays.map { it.toDto() },
-                        recurringOccurrences = recurringOccurrences.map { it.toDto() }
+                        accounts = accounts.map { it.toBackupDto() },
+                        transactions = transactions.map { it.toBackupDto() },
+                        incomeGroups = incomeGroups.map { it.toBackupDto() },
+                        expenseCategories = expenseCategories.map { it.toBackupDto() },
+                        incomeSources = incomeSources.map { it.toBackupDto() },
+                        savingGoals = savingGoals.map { it.toBackupDto() },
+                        goalContributions = goalContributions.map { it.toBackupDto() },
+                        transactionTemplates = transactionTemplates.map { it.toBackupDto() },
+                        recurringRules = recurringRules.map { it.toBackupDto() },
+                        recurringRuleWeekdays = recurringRuleWeekdays.map { it.toBackupDto() },
+                        recurringOccurrences = recurringOccurrences.map { it.toBackupDto() }
                     )
                 }
             }
@@ -104,7 +103,7 @@ class BackupRepositoryImpl @Inject constructor(
 
             val backup = BackupBundleDto(
                 format = "dialcash-backup",
-                metadata = BackupMetadata(
+                metadata = BackupMetadataDto(
                     backupVersion = BuildConfig.BACKUP_VERSION,
                     appVersion = BuildConfig.VERSION_NAME,
                     exportedAt = System.currentTimeMillis(),
@@ -202,7 +201,7 @@ class BackupRepositoryImpl @Inject constructor(
         val recurringRules = with(BackupMapper) { backup.recurringRules.map { it.toEntity() } }
         recurringRules.forEach { db.recurringRuleDao().insert(it) }
         val weekdays = with(BackupMapper) { backup.recurringRuleWeekdays.map { it.toEntity() } }
-        if (weekdays.isNotEmpty()) db.recurringRuleWeekdayDao().insertWeekdays(weekdays)
+        if (weekdays.isNotEmpty()) db.recurringRuleDao().insertWeekdays(weekdays)
         val transactions = with(BackupMapper) { backup.transactions.map { it.toEntity() } }
         db.transactionDao().insertAll(transactions)
 

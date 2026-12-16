@@ -1,6 +1,7 @@
 package com.dialcadev.dialcash.features.settings.data.validators
 
 import com.dialcadev.dialcash.features.settings.data.models.backup.BackupBundleDto
+import com.dialcadev.dialcash.features.settings.data.models.backup.entities.*
 
 import com.dialcadev.dialcash.core.models.IconType
 import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
@@ -11,7 +12,13 @@ import com.dialcadev.dialcash.features.recurring_transactions.domain.models.Mont
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRuleStatus
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringOccurrenceStatus
 
-class BackupValidator {
+import javax.inject.Inject
+import javax.inject.Singleton
+
+import com.dialcadev.dialcash.BuildConfig
+
+@Singleton
+class BackupValidator @Inject constructor() {
     companion object {
         private const val EXPECTED_FORMAT = "dialcash-backup"
         private val CURRENT_BACKUP_VERSION = BuildConfig.BACKUP_VERSION
