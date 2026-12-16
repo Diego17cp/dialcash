@@ -1,0 +1,55 @@
+{
+    "metadata": {
+        "schemaVersion": 1,
+        "appVersion": "1.0.0",
+        "exportedAt": 1760000000000,
+        "totalAccounts": 2,
+        "totalTransactions": 1,
+        "totalIncomeGroups": 1
+    },
+    "datastore": {
+        "username": "Test User",
+        "profilePicture": null,
+        "currencySymbol": "S/",
+        "isBalanceVisible": false
+    },
+    "db": {
+        "accounts": [
+            {
+                "id": 1,
+                "name": "Efectivo",
+                "type": "cash",
+                "balance": 500.0,
+                "created": "2026-01-01"
+            },
+            {
+                "id": 2,
+                "name": "Banco",
+                "type": "bank",
+                "balance": 1200.0,
+                "created": "2026-01-02"
+            }
+        ],
+        "transactions": [
+            {
+                "id": 10,
+                "accountId": 1,
+                "type": "transfer",
+                "amount": 100.0,
+                "date": 1760000000000,
+                "description": "Transferencia a banco",
+                "relatedIncomeId": null,
+                "transferAccountId": 2,
+                "createdAt": "2026-01-03"
+            }
+        ],
+        "incomeGroups": [
+            {
+                "id": 5,
+                "name": "Freelance",
+                "amount": 300.0,
+                "created": "2026-01-01"
+            }
+        ]
+    }
+}

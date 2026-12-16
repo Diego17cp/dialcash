@@ -1,0 +1,64 @@
+{
+    "format": "dialcash-backup",
+    "metadata": {
+        "backupVersion": 2,
+        "appVersion": "1.2.4",
+        "exportedAt": 1760000000000,
+        "counts": {
+            "accounts": 1,
+            "transactions": 1,
+            "incomeGroups": 0,
+            "expenseCategories": 0,
+            "incomeSources": 0,
+            "savingGoals": 0,
+            "goalContributions": 0,
+            "transactionTemplates": 0,
+            "recurringRules": 0,
+            "recurringRuleWeekdays": 0,
+            "recurringOccurrences": 0
+        }
+    },
+    "preferences": {
+        "username": "Test User",
+        "profilePicture": null,
+        "currencySymbol": "S/",
+        "isBalanceVisible": true,
+        "themeMode": -1
+    },
+    "database": {
+        "accounts": [
+            {
+                "id": 1,
+                "name": "Efectivo",
+                "type": "cash",
+                "balance": 500.0,
+                "createdAt": "2026-01-01"
+            }
+        ],
+        "transactions": [
+            {
+                "id": 10,
+                "accountId": 1,
+                "type": "expense",
+                "amount": 25.5,
+                "date": 1760000000000,
+                "description": "Almuerzo",
+                "relatedIncomeId": null,
+                "transferAccountId": null,
+                "expenseCategoryId": null,
+                "incomeSourceId": null,
+                "templateId": null,
+                "createdAt": "2026-01-03"
+            }
+        ],
+        "incomeGroups": [],
+        "expenseCategories": [],
+        "incomeSources": [],
+        "savingGoals": [],
+        "goalContributions": [],
+        "transactionTemplates": [],
+        "recurringRules": [],
+        "recurringRuleWeekdays": [],
+        "recurringOccurrences": []
+    }
+}
