@@ -54,7 +54,7 @@ class BackupMigrationManager @Inject constructor(
     private fun migrateV1ToCurrent(v1: JsonObject): JsonObject {
         val metadataV1 = requiredObject(v1, "metadata")
         val datastoreV1 = requiredObject(v1, "datastore")
-        val databaseV1 = requiredObject(datastoreV1, "db")
+        val databaseV1 = requiredObject(v1, "db")
         
         val accounts = requiredArray(databaseV1, "accounts")
         val transactions = requiredArray(databaseV1, "transactions")
@@ -101,7 +101,7 @@ class BackupMigrationManager @Inject constructor(
         val metadata = JsonObject().apply {
             addProperty("backupVersion", CURRENT_BACKUP_VERSION)
             addProperty("appVersion", metadataV1.stringOrDefault("appVersion", "unknown"))
-            addProperty("exportedAt", metadataV1.stringOrDefault("exportedAt", 0L))
+            addProperty("exportedAt", metadataV1.longOrDefault("exportedAt", 0L))
             add("counts", counts)
         }
         
