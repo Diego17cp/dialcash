@@ -40,6 +40,7 @@ class UserDataStore @Inject constructor(private val context: Context) {
             prefs[CURRENCY_SYMBOL] = currencySymbol ?: "$"
         }
     }
+
     suspend fun updateUserData(
         name: String,
         photoUri: String? = null,
@@ -60,6 +61,7 @@ class UserDataStore @Inject constructor(private val context: Context) {
             prefs[IS_BALANCE_VISIBLE] = !current
         }
     }
+
     suspend fun updateBalanceVisibility(isVisible: Boolean) {
         context.dataStore.edit { prefs ->
             prefs[IS_BALANCE_VISIBLE] = isVisible
@@ -86,10 +88,11 @@ class UserDataStore @Inject constructor(private val context: Context) {
     }
 
     fun isUserRegistered(): Flow<Boolean> {
-        return context.dataStore.data.map {  prefs ->
+        return context.dataStore.data.map { prefs ->
             prefs[IS_REGISTERED] ?: false
         }
     }
+
     suspend fun clearUserProfile() {
         context.dataStore.edit { prefs ->
             prefs[USER_NAME] = ""
@@ -98,19 +101,40 @@ class UserDataStore @Inject constructor(private val context: Context) {
             prefs[IS_BALANCE_VISIBLE] = true
         }
     }
+
     suspend fun clearUserData() {
         context.dataStore.edit { prefs ->
             prefs.clear()
         }
     }
+
     fun isOnboardingSeen(): Flow<Boolean> {
         return context.dataStore.data.map { prefs ->
             prefs[SEEN_ONBOARDING] ?: false
         }
     }
+
     suspend fun setOnboardingSeen(seen: Boolean) {
         context.dataStore.edit { prefs ->
             prefs[SEEN_ONBOARDING] = seen
+        }
+    }
+
+    suspend fun updateBackupPreferences(
+        name: String,
+        photoUri: String,
+        currencySymbol: String,
+        isBalanceVisible: Boolean,
+        themeMode: Int,
+        isRegistered: Boolean
+    ) {
+        context.dataStore.edit { prefs ->
+            prefs[USER_NAME] = name
+            prefs[USER_PHOTO_URI] = photoUri
+            prefs[CURRENCY_SYMBOL] = currencySymbol
+            prefs[IS_BALANCE_VISIBLE] = isBalanceVisible
+            prefs[THEME_MODE] = themeMode
+            prefs[IS_REGISTERED] = isRegistered
         }
     }
 }
