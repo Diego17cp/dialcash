@@ -12,6 +12,9 @@ interface IncomeGroupDao {
 
     @Query("INSERT INTO income_groups (name, amount) VALUES (:name, :amount)")
     suspend fun insert(name: String, amount: Double): Long
+    
+    @Insert
+    suspend fun insertAll(incomeGroups: List<IncomeGroup>): List<Long>
 
     @Query("UPDATE income_groups SET name = :name, amount = :amount WHERE id = :id")
     suspend fun update(id: Int, name: String, amount: Double)

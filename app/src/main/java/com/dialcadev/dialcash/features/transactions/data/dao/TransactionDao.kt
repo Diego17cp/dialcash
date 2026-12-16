@@ -52,6 +52,9 @@ interface TransactionDao {
         incomeSourceId: Int?,
         templateId: Int?
     ): Long
+    
+    @Insert
+    suspend fun insertAll(transactions: List<Transaction>): List<Long>
 
     @Query(
         """

@@ -15,8 +15,8 @@ interface AccountDao {
     @Query("INSERT INTO accounts (name, type, balance) VALUES (:name, :type, :balance)")
     suspend fun insert(name: String, type: String, balance: Double): Long
 
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertBatch(accounts: List<Account>)
+    @Insert
+    suspend fun insertAll(accounts: List<Account>): List<Long>
 
     @Query("UPDATE accounts SET name = :name, type = :type, balance = :balance WHERE id = :id")
     suspend fun updateAccount(id: Int, name: String, type: String, balance: Double)
