@@ -29,6 +29,10 @@ import com.google.gson.stream.JsonWriter
 import java.io.BufferedInputStream
 import java.io.InputStreamReader
 import java.io.OutputStreamWriter
+import android.net.Uri
+import java.io.IOException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 @Singleton
 class BackupRepositoryImpl @Inject constructor(
@@ -110,21 +114,26 @@ class BackupRepositoryImpl @Inject constructor(
                 database = databaseBackup
             )
 
-            val outputStream = context.contentResolver
-                .openOutputStream(uri, "wt")
-                ?: throw Exception("Could not open output stream")
-
-            outputStream.use { stream ->
-                OutputStreamWriter(stream, Charsets.UTF_8).use { writer ->
-                    gson.toJson(backup, writer)
-                    writer.flush()
-                }
-            }
+            writeBackup(uri, backup)
 
             Log.d("BackupRepository", "Export completed successfully")
         } catch (e: Exception) {
             Log.e("BackupRepository", "Error during export: ${e.message}", e)
             throw e
+        }
+    }
+
+    private suspend fun writeBackup(uri: Uri, backup: BackupBundleDto) = withContext(Dispatchers.IO) {
+        val json = gson.toJson(backup)
+        val bytes = json.toByteArray(Charsets.UTF_8)
+
+        val outputStream = context.contentResolver
+            .openOutputStream(uri, "wt")
+            ?: throw Exception("Could not open output stream")
+
+        outputStream.use { stream ->
+            stream.write(bytes)
+            stream.flush()
         }
     }
 
