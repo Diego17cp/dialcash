@@ -15,7 +15,7 @@ class BackupMigrationManager @Inject constructor(
     private val gson: Gson = Gson(),
 ) {
     companion object {
-        private const val CURRENT_BACKUP_VERSION = 2
+        private val CURRENT_BACKUP_VERSION = BuildConfig.BACKUP_VERSION
         private const val FORMAT = "dialcash-backup"
     }
 

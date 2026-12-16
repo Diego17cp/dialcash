@@ -14,7 +14,7 @@ import com.dialcadev.dialcash.features.recurring_transactions.domain.models.Recu
 class BackupValidator {
     companion object {
         private const val EXPECTED_FORMAT = "dialcash-backup"
-        private const val CURRENT_BACKUP_VERSION = 2
+        private val CURRENT_BACKUP_VERSION = BuildConfig.BACKUP_VERSION
     }
 
     fun validate(backup: BackupBundleDto) {

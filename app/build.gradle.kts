@@ -22,6 +22,8 @@ android {
         versionCode = 1
         versionName = "1.2.4"
 
+        buildConfigField("int", "BACKUP_VERSION", "2")
+
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
