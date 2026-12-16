@@ -3,6 +3,7 @@ package com.dialcadev.dialcash.features.transactions.data.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Query
+import androidx.room.Insert
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransactionWithDetails
 import com.dialcadev.dialcash.features.transactions.domain.dtos.TransferHistory
 import com.dialcadev.dialcash.features.transactions.domain.models.Transaction

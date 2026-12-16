@@ -3,6 +3,7 @@ package com.dialcadev.dialcash.features.incomegroups.data.dao
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Query
+import androidx.room.Insert
 import com.dialcadev.dialcash.features.incomegroups.domain.dtos.IncomeGroupRemaining
 import com.dialcadev.dialcash.features.incomegroups.domain.models.IncomeGroup
 import kotlinx.coroutines.flow.Flow
