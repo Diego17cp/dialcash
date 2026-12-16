@@ -2,6 +2,15 @@ package com.dialcadev.dialcash.features.settings.data.validators
 
 import com.dialcadev.dialcash.features.settings.data.models.backup.BackupBundleDto
 
+import com.dialcadev.dialcash.core.models.IconType
+import com.dialcadev.dialcash.features.transactions.domain.models.TransactionType
+import com.dialcadev.dialcash.features.goals.domain.models.SavingGoalStatus
+import com.dialcadev.dialcash.features.goals.domain.models.GoalContributionType
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurrencyFrequency
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.MonthDayPolicy
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRuleStatus
+import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringOccurrenceStatus
+
 class BackupValidator {
     companion object {
         private const val EXPECTED_FORMAT = "dialcash-backup"
@@ -9,11 +18,41 @@ class BackupValidator {
     }
 
     fun validate(backup: BackupBundleDto) {
+        validateStructure(backup)
         validateMetadata(backup)
         validateIds(backup)
         validateReferences(backup)
         validateUniqueConstraints(backup)
         validateValues(backup)
+        validateEnums(backup)
+        validateRequiredStrings(backup)
+    }
+
+    private fun validateStructure(backup: BackupBundleDto) {
+        requirePresent(backup.metadata, "metadata")
+        requirePresent(backup.preferences, "preferences")
+        requirePresent(backup.database, "database")
+        requirePresent(backup.metadata.counts, "metadata.counts")
+
+        val db = backup.database
+
+        requirePresent(db.accounts, "database.accounts")
+        requirePresent(db.transactions, "database.transactions")
+        requirePresent(db.incomeGroups, "database.incomeGroups")
+        requirePresent(db.expenseCategories, "database.expenseCategories")
+        requirePresent(db.incomeSources, "database.incomeSources")
+        requirePresent(db.savingGoals, "database.savingGoals")
+        requirePresent(db.goalContributions, "database.goalContributions")
+        requirePresent(db.transactionTemplates, "database.transactionTemplates")
+        requirePresent(db.recurringRules, "database.recurringRules")
+        requirePresent(db.recurringRuleWeekdays, "database.recurringRuleWeekdays")
+        requirePresent(db.recurringOccurrences, "database.recurringOccurrences")
+    }
+
+    private fun requirePresent(value: Any?, field: String) {
+        require(value != null) {
+            "Missing required field: '$field'"
+        }
     }
 
     private fun validateMetadata(backup: BackupBundleDto) {
@@ -247,6 +286,176 @@ class BackupValidator {
         }
     }
 
+    private fun validateEnums(backup: BackupBundleDto) {
+        val db = backup.database
+
+        val transactionTypes = TransactionType.entries.map { it.code }.toSet()
+        val iconTypes = IconType.entries.map { it.code }.toSet()
+        val goalStatuses = SavingGoalStatus.entries.map { it.code }.toSet()
+        val contributionTypes = GoalContributionType.entries.map { it.code }.toSet()
+        val frequencies = RecurrencyFrequency.entries.map { it.code }.toSet()
+        val monthDayPolicies = MonthDayPolicy.entries.map { it.code }.toSet()
+        val ruleStatuses = RecurringRuleStatus.entries.map { it.code }.toSet()
+        val occurrenceStatuses = RecurringOccurrenceStatus.entries.map { it.code }.toSet()
+
+        db.transactions.forEach {
+            requireEnumCode(
+                "Transaction ${it.id}",
+                "type",
+                it.type,
+                transactionTypes
+            )
+        }
+
+        db.expenseCategories.forEach {
+            requireEnumCode(
+                "ExpenseCategory ${it.id}",
+                "iconType",
+                it.iconType,
+                iconTypes
+            )
+        }
+
+        db.incomeSources.forEach {
+            requireEnumCode(
+                "IncomeSource ${it.id}",
+                "iconType",
+                it.iconType,
+                iconTypes
+            )
+        }
+
+        db.savingGoals.forEach {
+            requireEnumCode(
+                "SavingGoal ${it.id}",
+                "iconType",
+                it.iconType,
+                iconTypes
+            )
+
+            requireEnumCode(
+                "SavingGoal ${it.id}",
+                "status",
+                it.status,
+                goalStatuses
+            )
+        }
+
+        db.goalContributions.forEach {
+            requireEnumCode(
+                "GoalContribution ${it.id}",
+                "type",
+                it.type,
+                contributionTypes
+            )
+        }
+
+        db.transactionTemplates.forEach {
+            requireEnumCode(
+                "TransactionTemplate ${it.id}",
+                "type",
+                it.type,
+                transactionTypes
+            )
+        }
+
+        db.recurringRules.forEach {
+            requireEnumCode(
+                "RecurringRule ${it.id}",
+                "frequency",
+                it.frequency,
+                frequencies
+            )
+
+            requireEnumCode(
+                "RecurringRule ${it.id}",
+                "monthDayPolicy",
+                it.monthDayPolicy,
+                monthDayPolicies
+            )
+
+            requireEnumCode(
+                "RecurringRule ${it.id}",
+                "status",
+                it.status,
+                ruleStatuses
+            )
+        }
+
+        db.recurringOccurrences.forEach {
+            requireEnumCode(
+                "RecurringOccurrence ${it.id}",
+                "type",
+                it.type,
+                transactionTypes
+            )
+
+            requireEnumCode(
+                "RecurringOccurrence ${it.id}",
+                "status",
+                it.status,
+                occurrenceStatuses
+            )
+        }
+    }
+
+    private fun requireEnumCode(
+        entity: String,
+        field: String,
+        value: String,
+        validCodes: Set<String>
+    ) {
+        require(value in validCodes) {
+            "$entity contains an invalid code in '$field': '$value'"
+        }
+    }
+
+    private fun validateRequiredStrings(backup: BackupBundleDto) {
+        val db = backup.database
+
+        db.accounts.forEach {
+            requireNotBlank("Account ${it.id}", "name", it.name)
+            requireNotBlank("Account ${it.id}", "type", it.type)
+        }
+
+        db.incomeGroups.forEach {
+            requireNotBlank("IncomeGroup ${it.id}", "name", it.name)
+        }
+
+        db.expenseCategories.forEach {
+            requireNotBlank("ExpenseCategory ${it.id}", "name", it.name)
+            requireNotBlank("ExpenseCategory ${it.id}", "iconValue", it.iconValue)
+        }
+
+        db.incomeSources.forEach {
+            requireNotBlank("IncomeSource ${it.id}", "name", it.name)
+            requireNotBlank("IncomeSource ${it.id}", "iconValue", it.iconValue)
+        }
+
+        db.savingGoals.forEach {
+            requireNotBlank("SavingGoal ${it.id}", "name", it.name)
+            requireNotBlank("SavingGoal ${it.id}", "iconValue", it.iconValue)
+        }
+
+        db.transactionTemplates.forEach {
+            requireNotBlank("TransactionTemplate ${it.id}", "name", it.name)
+        }
+
+        db.recurringOccurrences.forEach {
+            requireNotBlank("RecurringOccurrence ${it.id}", "name", it.name)
+        }
+    }
+
+    private fun requireNotBlank(
+        entity: String,
+        field: String,
+        value: String
+    ) {
+        require(value.isNotBlank()) {
+            "$entity contains an empty required field: '$field'"
+        }
+    }
+
     private fun requireReference(
         entity: String,
         field: String,
@@ -295,6 +504,13 @@ class BackupValidator {
 
         require(systemKeys.size == systemKeys.toSet().size) {
             "Duplicate systemKey values found in ExpenseCategories."
+        }
+
+        db.expenseCategories.forEach { category ->
+            require(category.isSystem == (category.systemKey != null)) {
+                "ExpenseCategory ${category.id} has an inconsistent system configuration: " +
+                        "isSystem=${category.isSystem}, systemKey=${category.systemKey}"
+            }
         }
     }
 
