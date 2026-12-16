@@ -20,17 +20,24 @@ interface GoalContributionDao {
     @Delete
     suspend fun delete(contribution: GoalContribution): Int
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM goal_contributions
         WHERE id = :contributionId
         LIMIT 1
-    """)
+    """
+    )
     suspend fun getById(contributionId: Int): GoalContribution?
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM goal_contributions
         WHERE goal_id = :goalId
         ORDER BY date DESC, id DESC
-    """)
+    """
+    )
     fun getByGoalId(goalId: Int): Flow<List<GoalContribution>>
+
+    @Query("SELECT * FROM goal_contributions ORDER BY id ASC")
+    fun getAll(): Flow<List<GoalContribution>>
 }

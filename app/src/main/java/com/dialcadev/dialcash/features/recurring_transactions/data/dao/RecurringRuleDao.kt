@@ -22,40 +22,50 @@ interface RecurringRuleDao {
     @Delete
     suspend fun delete(rule: RecurringRule): Int
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM recurring_rules
         WHERE id = :ruleId
         LIMIT 1
-    """)
+    """
+    )
     suspend fun getById(ruleId: Int): RecurringRule?
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM recurring_rules
         WHERE template_id = :templateId
         ORDER BY created_at DESC
-    """)
+    """
+    )
     fun getByTemplateId(templateId: Int): Flow<List<RecurringRule>>
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM recurring_rules
         ORDER BY created_at DESC
-    """)
+    """
+    )
     fun getAll(): Flow<List<RecurringRule>>
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM recurring_rules
         WHERE status = :status
         ORDER BY start_date ASC
-    """)
+    """
+    )
     fun getByStatus(status: RecurringRuleStatus): Flow<List<RecurringRule>>
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM recurring_rules
         WHERE status = 'active'
         AND start_date <= :throughDate
         AND (end_date IS NULL OR end_date >= :fromDate)
         ORDER BY start_date ASC
-    """)
+    """
+    )
     suspend fun getActiveRulesInRange(
         fromDate: Long,
         throughDate: Long
@@ -66,16 +76,23 @@ interface RecurringRuleDao {
         weekdays: List<RecurringRuleWeekday>
     ): List<Long>
 
-    @Query("""
+    @Query(
+        """
         SELECT * FROM recurring_rule_weekdays
         WHERE recurring_rule_id = :ruleId
         ORDER BY weekday ASC
-    """)
+    """
+    )
     suspend fun getWeekdays(ruleId: Int): List<RecurringRuleWeekday>
 
-    @Query("""
+    @Query(
+        """
         DELETE FROM recurring_rule_weekdays
         WHERE recurring_rule_id = :ruleId
-    """)
+    """
+    )
     suspend fun deleteWeekdays(ruleId: Int): Int
+
+    @Query("SELECT * FROM recurring_rule_weekdays ORDER BY recurring_rule_id ASC, weekday ASC")
+    suspend fun getAllWeekdays(): List<RecurringRuleWeekday>
 }
