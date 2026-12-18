@@ -1,4 +1,4 @@
-package com.dialcadev.dialcash.features.categories.presentation.icons
+package com.dialcadev.dialcash.features.expense_categories.presentation.icons
 
 import com.dialcadev.dialcash.core.ui.icons.model.IconCatalog
 import com.dialcadev.dialcash.core.ui.icons.model.IconOption

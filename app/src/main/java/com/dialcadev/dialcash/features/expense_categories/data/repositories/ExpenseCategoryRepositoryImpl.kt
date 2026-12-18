@@ -1,8 +1,8 @@
-package com.dialcadev.dialcash.features.categories.data.repositories
+package com.dialcadev.dialcash.features.expense_categories.data.repositories
 
-import com.dialcadev.dialcash.features.categories.data.dao.ExpenseCategoryDao
-import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
-import com.dialcadev.dialcash.features.categories.domain.repositories.ExpenseCategoryRepository
+import com.dialcadev.dialcash.features.expense_categories.data.dao.ExpenseCategoryDao
+import com.dialcadev.dialcash.features.expense_categories.domain.models.ExpenseCategory
+import com.dialcadev.dialcash.features.expense_categories.domain.repositories.ExpenseCategoryRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 

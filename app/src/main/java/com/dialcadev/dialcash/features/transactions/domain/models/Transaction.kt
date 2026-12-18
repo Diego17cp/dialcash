@@ -6,7 +6,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 import com.dialcadev.dialcash.features.accounts.domain.models.Account
-import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
+import com.dialcadev.dialcash.features.expense_categories.domain.models.ExpenseCategory
 import com.dialcadev.dialcash.features.incomegroups.domain.models.IncomeGroup
 import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.TransactionTemplate

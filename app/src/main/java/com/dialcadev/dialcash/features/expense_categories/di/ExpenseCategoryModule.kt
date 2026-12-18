@@ -1,7 +1,7 @@
-package com.dialcadev.dialcash.features.categories.di
+package com.dialcadev.dialcash.features.expense_categories.di
 
-import com.dialcadev.dialcash.features.categories.data.repositories.ExpenseCategoryRepositoryImpl
-import com.dialcadev.dialcash.features.categories.domain.repositories.ExpenseCategoryRepository
+import com.dialcadev.dialcash.features.expense_categories.data.repositories.ExpenseCategoryRepositoryImpl
+import com.dialcadev.dialcash.features.expense_categories.domain.repositories.ExpenseCategoryRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

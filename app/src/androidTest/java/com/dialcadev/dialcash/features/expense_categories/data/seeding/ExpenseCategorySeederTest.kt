@@ -1,5 +1,5 @@
 
-package com.dialcadev.dialcash.features.categories.data.seeding
+package com.dialcadev.dialcash.features.expense_categories.data.seeding
 
 import android.content.Context
 import androidx.room.Room

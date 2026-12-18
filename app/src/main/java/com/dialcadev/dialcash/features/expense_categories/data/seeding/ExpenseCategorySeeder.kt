@@ -1,4 +1,4 @@
-package com.dialcadev.dialcash.features.categories.data.seeding
+package com.dialcadev.dialcash.features.expense_categories.data.seeding
 
 import androidx.sqlite.db.SupportSQLiteDatabase
 

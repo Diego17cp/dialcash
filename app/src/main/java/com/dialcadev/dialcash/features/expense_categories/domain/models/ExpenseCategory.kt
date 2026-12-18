@@ -1,4 +1,4 @@
-package com.dialcadev.dialcash.features.categories.domain.models
+package com.dialcadev.dialcash.features.expense_categories.domain.models
 
 import androidx.room.ColumnInfo
 import androidx.room.Entity

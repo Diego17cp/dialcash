@@ -1,6 +1,6 @@
-package com.dialcadev.dialcash.features.categories.domain.repositories
+package com.dialcadev.dialcash.features.expense_categories.domain.repositories
 
-import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
+import com.dialcadev.dialcash.features.expense_categories.domain.models.ExpenseCategory
 import kotlinx.coroutines.flow.Flow
 
 interface ExpenseCategoryRepository {

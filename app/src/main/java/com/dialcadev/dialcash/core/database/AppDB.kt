@@ -16,7 +16,7 @@ import com.dialcadev.dialcash.features.transactions.domain.models.Transaction
 import com.dialcadev.dialcash.features.incomegroups.domain.models.IncomeGroup
 import com.dialcadev.dialcash.features.checkpoints.domain.models.Checkpoint
 import com.dialcadev.dialcash.features.accounts.data.dao.AccountDao
-import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
+import com.dialcadev.dialcash.features.expense_categories.domain.models.ExpenseCategory
 import com.dialcadev.dialcash.features.checkpoints.data.dao.CheckpointDao
 import com.dialcadev.dialcash.features.goals.domain.models.GoalContribution
 import com.dialcadev.dialcash.features.goals.domain.models.SavingGoal
@@ -27,8 +27,8 @@ import com.dialcadev.dialcash.features.recurring_transactions.domain.models.Recu
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRule
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRuleWeekday
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.TransactionTemplate
-import com.dialcadev.dialcash.features.categories.data.seeding.ExpenseCategorySeeder
-import com.dialcadev.dialcash.features.categories.data.dao.ExpenseCategoryDao
+import com.dialcadev.dialcash.features.expense_categories.data.seeding.ExpenseCategorySeeder
+import com.dialcadev.dialcash.features.expense_categories.data.dao.ExpenseCategoryDao
 import com.dialcadev.dialcash.features.goals.data.dao.GoalContributionDao
 import com.dialcadev.dialcash.features.goals.data.dao.SavingGoalDao
 import com.dialcadev.dialcash.features.incomes.data.dao.IncomeSourceDao

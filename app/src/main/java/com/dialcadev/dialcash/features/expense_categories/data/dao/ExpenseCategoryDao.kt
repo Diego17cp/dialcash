@@ -1,11 +1,11 @@
-package com.dialcadev.dialcash.features.categories.data.dao
+package com.dialcadev.dialcash.features.expense_categories.data.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
-import com.dialcadev.dialcash.features.categories.domain.models.ExpenseCategory
+import com.dialcadev.dialcash.features.expense_categories.domain.models.ExpenseCategory
 import kotlinx.coroutines.flow.Flow
 
 @Dao
