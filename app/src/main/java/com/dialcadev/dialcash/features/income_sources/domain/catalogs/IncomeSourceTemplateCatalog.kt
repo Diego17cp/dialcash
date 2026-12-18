@@ -1,8 +1,8 @@
 
-package com.dialcadev.dialcash.features.incomes.domain.catalogs
+package com.dialcadev.dialcash.features.income_sources.domain.catalogs
 
 import com.dialcadev.dialcash.core.models.IconType
-import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSourceTemplate
+import com.dialcadev.dialcash.features.income_sources.domain.models.IncomeSourceTemplate
 
 object IncomeSourceTemplateCatalog {
 

@@ -1,4 +1,4 @@
-package com.dialcadev.dialcash.features.incomes.presentation.icons
+package com.dialcadev.dialcash.features.income_sources.presentation.icons
 
 import com.dialcadev.dialcash.core.ui.icons.model.IconCatalog
 import com.dialcadev.dialcash.core.ui.icons.model.IconOption

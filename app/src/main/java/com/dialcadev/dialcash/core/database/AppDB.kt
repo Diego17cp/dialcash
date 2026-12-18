@@ -22,7 +22,7 @@ import com.dialcadev.dialcash.features.goals.domain.models.GoalContribution
 import com.dialcadev.dialcash.features.goals.domain.models.SavingGoal
 import com.dialcadev.dialcash.features.transactions.data.dao.TransactionDao
 import com.dialcadev.dialcash.features.incomegroups.data.dao.IncomeGroupDao
-import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
+import com.dialcadev.dialcash.features.income_sources.domain.models.IncomeSource
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringOccurrence
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRule
 import com.dialcadev.dialcash.features.recurring_transactions.domain.models.RecurringRuleWeekday
@@ -31,7 +31,7 @@ import com.dialcadev.dialcash.features.expense_categories.data.seeding.ExpenseCa
 import com.dialcadev.dialcash.features.expense_categories.data.dao.ExpenseCategoryDao
 import com.dialcadev.dialcash.features.goals.data.dao.GoalContributionDao
 import com.dialcadev.dialcash.features.goals.data.dao.SavingGoalDao
-import com.dialcadev.dialcash.features.incomes.data.dao.IncomeSourceDao
+import com.dialcadev.dialcash.features.income_sources.data.dao.IncomeSourceDao
 import com.dialcadev.dialcash.features.recurring_transactions.data.dao.RecurringRuleDao
 import com.dialcadev.dialcash.features.recurring_transactions.data.dao.RecurringOccurrenceDao
 import com.dialcadev.dialcash.features.recurring_transactions.data.dao.TransactionTemplateDao

@@ -1,6 +1,6 @@
-package com.dialcadev.dialcash.features.incomes.domain.repositories
+package com.dialcadev.dialcash.features.income_sources.domain.repositories
 
-import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
+import com.dialcadev.dialcash.features.income_sources.domain.models.IncomeSource
 import kotlinx.coroutines.flow.Flow
 
 interface IncomeSourceRepository {

@@ -1,11 +1,11 @@
-package com.dialcadev.dialcash.features.incomes.data.dao
+package com.dialcadev.dialcash.features.income_sources.data.dao
 
 import androidx.room.Dao
 import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
-import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
+import com.dialcadev.dialcash.features.income_sources.domain.models.IncomeSource
 import kotlinx.coroutines.flow.Flow
 
 @Dao

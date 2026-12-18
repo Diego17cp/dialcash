@@ -1,4 +1,4 @@
-package com.dialcadev.dialcash.features.incomes.domain.models
+package com.dialcadev.dialcash.features.income_sources.domain.models
 
 import com.dialcadev.dialcash.core.models.IconType
 

@@ -1,7 +1,7 @@
-package com.dialcadev.dialcash.features.incomes.di
+package com.dialcadev.dialcash.features.income_sources.di
 
-import com.dialcadev.dialcash.features.incomes.data.repositories.IncomeSourceRepositoryImpl
-import com.dialcadev.dialcash.features.incomes.domain.repositories.IncomeSourceRepository
+import com.dialcadev.dialcash.features.income_sources.data.repositories.IncomeSourceRepositoryImpl
+import com.dialcadev.dialcash.features.income_sources.domain.repositories.IncomeSourceRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn

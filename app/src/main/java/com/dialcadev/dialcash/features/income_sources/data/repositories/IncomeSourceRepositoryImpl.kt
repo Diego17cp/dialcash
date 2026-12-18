@@ -1,8 +1,8 @@
-package com.dialcadev.dialcash.features.incomes.data.repositories
+package com.dialcadev.dialcash.features.income_sources.data.repositories
 
-import com.dialcadev.dialcash.features.incomes.data.dao.IncomeSourceDao
-import com.dialcadev.dialcash.features.incomes.domain.models.IncomeSource
-import com.dialcadev.dialcash.features.incomes.domain.repositories.IncomeSourceRepository
+import com.dialcadev.dialcash.features.income_sources.data.dao.IncomeSourceDao
+import com.dialcadev.dialcash.features.income_sources.domain.models.IncomeSource
+import com.dialcadev.dialcash.features.income_sources.domain.repositories.IncomeSourceRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
